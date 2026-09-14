@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>東京蛋奶素美食導覽 2026</title>
+    <style>
+        :root {
+            --primary: #2d5a27;
+            --primary-light: #eaf2e8;
+            --secondary: #d97706;
+            --bg: #f8faf9;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-sub: #4b5563;
+            --border: #e5e7eb;
+            --accent: #059669;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding-bottom: 80px;
+        }
+
+        /* Top Header */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary);
+            color: white;
+            padding: 16px 20px;
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        header .subtitle {
+            font-size: 0.75rem;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        /* Day Navigation Bar (Horizontal Scroll) */
+        .day-nav {
+            display: flex;
+            overflow-x: auto;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 60px;
+            z-index: 999;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        .day-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .day-btn {
+            flex: 0 0 auto;
+            padding: 12px 18px;
+            border: none;
+            background: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            cursor: pointer;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .day-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .day-btn .date {
+            font-size: 0.7rem;
+            display: block;
+            font-weight: normal;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        /* Main Content Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .day-section {
+            display: none;
+        }
+
+        .day-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Day Hero Card */
+        .day-header-card {
+            background: linear-gradient(135deg, #2d5a27 0%, #1e3d1a 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(45, 90, 39, 0.15);
+        }
+
+        .day-header-card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+
+        .day-header-card .itinerary {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            opacity: 0.9;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .day-header-card .hotel-info {
+            font-size: 0.8rem;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #d1fae5;
+        }
+
+        /* Meal Section */
+        .meal-group {
+            margin-bottom: 24px;
+        }
+
+        .meal-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-left: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Restaurant Card */
+        .restaurant-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+            position: relative;
+        }
+
+        .restaurant-card.recommend {
+            border: 1.5px solid var(--primary);
+            background: #fafdfa;
+        }
+
+        .restaurant-card.convenience {
+            background: #fffbeb;
+            border-color: #fef3c7;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .badge-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .badge-sub {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .badge-conv {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .badge-veg {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .rest-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .rest-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: #d97706;
+            margin-bottom: 8px;
+        }
+
+        .rest-rating .reviews {
+            color: var(--text-sub);
+            font-size: 0.75rem;
+        }
+
+        .rest-desc {
+            font-size: 0.82rem;
+            color: var(--text-sub);
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .rest-hours {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 10px;
+            background-color: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background 0.2s ease;
+            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+        }
+
+        .nav-btn:active {
+            background-color: #1d4ed8;
+        }
+
+        .nav-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Quick Tips Bar */
+        .veg-tip {
+            background: #f0fdf4;
+            border: 1px dashed #86efac;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            color: #166534;
+            margin-top: 8px;
+        }
+
+        /* Bottom Toolbar */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        .bottom-action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.7rem;
+            color: var(--text-sub);
+            text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .bottom-action svg {
+            width: 20px;
+            height: 20px;
+            margin-bottom: 2px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>東京蛋奶素美食導覽 🌿</h1>
+            <div class="subtitle">9/19 - 9/26 8日專屬導航手冊</div>
+        </div>
+        <div style="font-size: 0.75rem; background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 12px;">
+            洪丞論 專用
+        </div>
+    </header>
+
+    <!-- Day Navigation Bar -->
+    <nav class="day-nav">
+        <button class="day-btn active" onclick="switchDay(0)">
+            DAY 0
+            <span class="date">9/19 (六)</span>
+        </button>
+        <button class="day-btn" onclick="switchDay(1)">
+            DAY 1
+            <span class="date">9/20 (日)</span>
+        </button>
+        <button class="day-btn" onclick="switchDay(2)">
+            DAY 2
+            <span class="date">9/21 (一)</span>
+        </button>
+        <button class="day-btn" onclick="switchDay(3)">
+            DAY 3
+            <span class="date">9/22 (二)</span>
+        </button>
+        <button class="day-btn" onclick="switchDay(4)">
+            DAY 4
+            <span class="date">9/23 (三)</span>
+        </button>
+        <button class="day-btn" onclick="switchDay(5)">
+            DAY 5
+            <span class="date">9/24 (四)</span>
+        </button>
+        <button class="day-btn" onclick="switchDay(6)">
+            DAY 6
+            <span class="date">9/25 (五)</span>
+        </button>
+        <button class="day-btn" onclick="switchDay(7)">
+            DAY 7
+            <span class="date">9/26 (六)</span>
+        </button>
+    </nav>
+
+    <div class="container">
+
+        <!-- DAY 0 -->
+        <section id="day-0" class="day-section active">
+            <div class="day-header-card">
+                <h2>DAY 0 ｜ 出發與啟航</h2>
+                <div class="itinerary">📍 景點：台中出發 ➔ 桃園機場 T2 ➔ 羽田機場 (過夜)</div>
+                <div class="hotel-info">🏠 住宿：羽田機場（過夜休息）</div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🌙 晚餐 (桃園機場 T2)</div>
+
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素友善</span>
+                    </div>
+                    <div class="rest-name">熱浪島南洋蔬食 (T2 D區/C區)</div>
+                    <div class="rest-rating">★ 4.4 <span class="reviews">(850+ 則評價)</span></div>
+                    <div class="rest-desc">特色：南洋風味叻沙麵、咖哩飯、蛋奶素奶茶。登機前最舒適豐富的蔬食正餐。</div>
+                    <div class="rest-hours">🕒 營業時間：10:00 - 21:00</div>
+                    <a href="https://maps.google.com/?q=桃園機場+熱浪島" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Mos Burger 摩斯漢堡 (T2 4F)</div>
+                    <div class="rest-rating">★ 4.0 <span class="reviews">(520+ 則評價)</span></div>
+                    <div class="rest-desc">特色：提供植物肉漢堡（蔬食堡/摩斯蔬食），需向店員確認不含五辛或含蛋奶醬料。</div>
+                    <div class="rest-hours">🕒 營業時間：06:00 - 22:00</div>
+                    <a href="https://maps.google.com/?q=桃園機場+摩斯漢堡" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">7-ELEVEN / 全家美食 (T2)</div>
+                    <div class="rest-rating">★ 4.2 <span class="reviews">(超商便利首選)</span></div>
+                    <div class="rest-desc">推薦品項：天素地設系列、蛋沙拉三明治、溏心蛋、鬆餅、豆漿。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=桃園機場+7-ELEVEN" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🌌 宵夜 (羽田機場 00:45抵達)</div>
+
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">24h 蛋奶素</span>
+                    </div>
+                    <div class="rest-name">羽田 T3 24hr Mos Burger</div>
+                    <div class="rest-rating">★ 3.9 <span class="reviews">(410+ 則評價)</span></div>
+                    <div class="rest-desc">特色：深夜抵達日本唯一的熱食備案，提供 Green Burger（植物肉/蛋奶可）。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=Haneda+Airport+Terminal+3+Mos+Burger" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案一 (超商)</span>
+                    </div>
+                    <div class="rest-name">Lawson 羽田機場國際線 Terminal 3</div>
+                    <div class="rest-rating">★ 4.3 <span class="reviews">(680+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：Tamago Sando (蛋沙拉三明治)、醬油鹽飯糰、優格、豆乳。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=Lawson+Haneda+Airport+Terminal+3" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">7-Eleven 羽田機場 T3 店</div>
+                    <div class="rest-rating">★ 4.2 <span class="reviews">(520+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：鹽飯糰 (塩むすび)、蛋包飯飯糰、牛奶雪糕、堅果。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=7-Eleven+Haneda+Airport+Terminal+3" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAY 1 -->
+        <section id="day-1" class="day-section">
+            <div class="day-header-card">
+                <h2>DAY 1 ｜ 懷舊動漫巡禮</h2>
+                <div class="itinerary">📍 景點：惠比壽寄行李 ➔ 春日部(小新) ➔ 龜有(阿兩) ➔ 歌舞伎町</div>
+                <div class="hotel-info">🏠 住宿：澀谷 Airbnb</div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">☀️ 早餐 (惠比壽 / 車站)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Fru-Full 惠比壽店 (松餅)</div>
+                    <div class="rest-rating">★ 4.5 <span class="reviews">(320+ 則評價)</span></div>
+                    <div class="rest-desc">特色：現做鬆餅、水果三明治、熱咖啡。完美蛋奶素早餐體驗。</div>
+                    <div class="rest-hours">🕒 營業時間：08:00 - 18:00</div>
+                    <a href="https://maps.google.com/?q=Fru-Full+Ebisu" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Verwerft Espresso Ebisu</div>
+                    <div class="rest-rating">★ 4.3 <span class="reviews">(210+ 則評價)</span></div>
+                    <div class="rest-desc">特色：燕麥奶拿鐵、蔬食起司吐司、蛋沙拉可頌。</div>
+                    <div class="rest-hours">🕒 營業時間：07:30 - 19:00</div>
+                    <a href="https://maps.google.com/?q=Verve+Coffee+Roasters+Ebisu" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">FamilyMart 惠比壽站前店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(380+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：Famima 蛋沙拉三明治、鹽飯糰、熱美式、香醇濃郁豆乳。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=FamilyMart+Ebisu+Station" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🕛 午餐 (春日部車站周邊)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素友善</span>
+                    </div>
+                    <div class="rest-name">Chaya Spring Kasukabe (茶屋)</div>
+                    <div class="rest-rating">★ 4.3 <span class="reviews">(180+ 則評價)</span></div>
+                    <div class="rest-desc">特色：蔬菜烏龍麵、野菜天婦羅套餐（可去吉野家高湯選昆布底）、抹茶甜點。</div>
+                    <div class="rest-hours">🕒 營業時間：11:00 - 20:00</div>
+                    <a href="https://maps.google.com/?q=Kasukabe+Station+Vegetarian+Udon" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Coco Ichibanya 壹番屋 (春日部店)</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(450+ 則評價)</span></div>
+                    <div class="rest-desc">特色：提供「Vegetarian Curry (蔬食咖哩)」，可加點起司、水煮蛋、蔬菜配料。</div>
+                    <div class="rest-hours">🕒 營業時間：11:00 - 23:00</div>
+                    <a href="https://maps.google.com/?q=Coco+Ichibanya+Kasukabe" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">7-Eleven 春日部車站前店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(220+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：鹽烤玉米、蒸地瓜、蛋沙拉吐司、義大利蔬食義大利麵。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=7-Eleven+Kasukabe+Station" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🌙 晚餐 (新宿歌舞伎町 / 新宿站)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">純素/蛋奶素</span>
+                    </div>
+                    <div class="rest-name">T's Tantan (新宿 Lumine 1)</div>
+                    <div class="rest-rating">★ 4.6 <span class="reviews">(1,420+ 則評價)</span></div>
+                    <div class="rest-desc">特色：東京最強無肉擔擔麵、胡麻拉麵、素餃子。全植物性成分，蛋奶素可安心享用。</div>
+                    <div class="rest-hours">🕒 營業時間：10:30 - 21:30</div>
+                    <a href="https://maps.google.com/?q=Ts+Tantan+Shinjuku+Lumine" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Ain Soph. Ripple (歌舞伎町店)</div>
+                    <div class="rest-rating">★ 4.5 <span class="reviews">(980+ 則評價)</span></div>
+                    <div class="rest-desc">特色：蔬食漢堡、起司通心粉、蛋奶/植物奶千層派。美式蔬食熱門名店。</div>
+                    <div class="rest-hours">🕒 營業時間：11:00 - 20:00</div>
+                    <a href="https://maps.google.com/?q=Ain+Soph+Ripple+Kabukicho" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超市)</span>
+                    </div>
+                    <div class="rest-name">成城石井 Seijo Ishii (新宿店)</div>
+                    <div class="rest-rating">★ 4.3 <span class="reviews">(1,100+ 則評價)</span></div>
+                    <div class="rest-desc">特色：高品質進口超市，生菜沙拉、蛋奶起司拼盤、優格、堅果、鮮奶麵包。</div>
+                    <div class="rest-hours">🕒 營業時間：08:00 - 23:00</div>
+                    <a href="https://maps.google.com/?q=Seijo+Ishii+Shinjuku" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAY 2 -->
+        <section id="day-2" class="day-section">
+            <div class="day-header-card">
+                <h2>DAY 2 ｜ 潮流時尚與展望</h2>
+                <div class="itinerary">📍 景點：明治神宮 ➔ 表參道 ➔ 澀谷十字路口/PARCO/釣具店 ➔ SHIBUYA SKY</div>
+                <div class="hotel-info">🏠 住宿：澀谷 Airbnb</div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">☀️ 早餐 (原宿 / 表參道)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Bills 表參道 (名店)</div>
+                    <div class="rest-rating">★ 4.4 <span class="reviews">(2,300+ 則評價)</span></div>
+                    <div class="rest-desc">特色：世界第一好吃鬆餅（Ricotta Cheese Pancakes）、蛋奶素早午餐盤。</div>
+                    <div class="rest-hours">🕒 營業時間：08:30 - 22:00</div>
+                    <a href="https://maps.google.com/?q=Bills+Omotesando" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Mr. FARMER 表參道店</div>
+                    <div class="rest-rating">★ 4.2 <span class="reviews">(890+ 則評價)</span></div>
+                    <div class="rest-desc">特色：有機沙拉盆、蛋奶素法式吐司、鮮榨蔬果汁。</div>
+                    <div class="rest-hours">🕒 營業時間：09:00 - 20:00</div>
+                    <a href="https://maps.google.com/?q=Mr.+FARMER+Omotesando" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">Lawson 原宿竹下通店</div>
+                    <div class="rest-rating">★ 4.0 <span class="reviews">(310+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：香醇蛋沙拉三明治、烤地瓜、優酪乳。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=Lawson+Harajuku" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🕛 午餐 (澀谷站 / 表參道)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Brown Rice by Neals' Yard</div>
+                    <div class="rest-rating">★ 4.5 <span class="reviews">(760+ 則評價)</span></div>
+                    <div class="rest-desc">特色：日式一汁三菜有機定食、玄米飯、烤豆腐、季節蔬菜。傳統簡約精緻。</div>
+                    <div class="rest-hours">🕒 營業時間：11:30 - 17:00</div>
+                    <a href="https://maps.google.com/?q=Brown+Rice+by+Neals+Yard+Omotesando" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Falafel Brother Shibuya</div>
+                    <div class="rest-rating">★ 4.6 <span class="reviews">(620+ 則評價)</span></div>
+                    <div class="rest-desc">特色：中東鷹嘴豆丸子口袋餅、起司沙拉堡、鷹嘴豆泥。清爽飽足。</div>
+                    <div class="rest-hours">🕒 營業時間：11:00 - 21:00</div>
+                    <a href="https://maps.google.com/?q=Falafel+Brothers+Shibuya" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">7-Eleven 澀谷八公口店</div>
+                    <div class="rest-rating">★ 4.2 <span class="reviews">(450+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：鹽飯糰、堅果列、無糖豆漿、起司條。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=7-Eleven+Shibuya+Hachiko" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🌙 晚餐 (澀谷 PARCO / 澀谷 SKY 周邊)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">居酒屋 MASAKA (澀谷 PARCO B1)</div>
+                    <div class="rest-rating">★ 4.5 <span class="reviews">(890+ 則評價)</span></div>
+                    <div class="rest-desc">特色：東京首創全蔬食居酒屋！素炸雞 (大豆蛋白)、蛋奶素玉子燒、日式炒麵、飲料啤酒。</div>
+                    <div class="rest-hours">🕒 營業時間：11:30 - 22:00</div>
+                    <a href="https://maps.google.com/?q=Izakaya+Masaka+Shibuya+PARCO" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">2992 Vegan Ramen (澀谷店)</div>
+                    <div class="rest-rating">★ 4.4 <span class="reviews">(310+ 則評價)</span></div>
+                    <div class="rest-desc">特色：濃郁醬油拉麵、味噌拉麵、加溏心蛋（可選）。</div>
+                    <div class="rest-hours">🕒 營業時間：11:30 - 21:00</div>
+                    <a href="https://maps.google.com/?q=Vegan+Ramen+Shibuya" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">FamilyMart 澀谷宇田川町店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(290+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：全家蛋沙拉三明治、地瓜條、濃郁鮮奶飲品。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=FamilyMart+Shibuya+Udagawacho" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAY 3 -->
+        <section id="day-3" class="day-section">
+            <div class="day-header-card">
+                <h2>DAY 3 ｜ 童話森林與童趣</h2>
+                <div class="itinerary">📍 景點：吉卜力美術館 ➔ 井之頭恩賜公園 ➔ 吉祥寺中道通/商店街</div>
+                <div class="hotel-info">🏠 住宿：澀谷 Airbnb</div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">☀️ 早餐 (吉祥寺 / 澀谷出發)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Light Up Coffee (吉祥寺)</div>
+                    <div class="rest-rating">★ 4.5 <span class="reviews">(420+ 則評價)</span></div>
+                    <div class="rest-desc">特色：自家烘焙單品咖啡、蛋奶素司康、燕麥奶手沖飲品。</div>
+                    <div class="rest-hours">🕒 營業時間：09:00 - 19:00</div>
+                    <a href="https://maps.google.com/?q=Light+Up+Coffee+Kichijoji" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Original Pancake House 吉祥寺</div>
+                    <div class="rest-rating">★ 4.3 <span class="reviews">(680+ 則評價)</span></div>
+                    <div class="rest-desc">特色：Dutch Baby 荷蘭鬆餅、經典蛋奶鬆餅、熱可可。</div>
+                    <div class="rest-hours">🕒 營業時間：09:00 - 20:00</div>
+                    <a href="https://maps.google.com/?q=Original+Pancake+House+Kichijoji" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">Lawson 吉祥寺南町店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(190+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：蛋沙拉三明治、烤地瓜、優格。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=Lawson+Kichijoji+Minamicho" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🕛 午餐 (吉祥寺中道通)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素/純素</span>
+                    </div>
+                    <div class="rest-name">DevaDeva Cafe (吉祥寺)</div>
+                    <div class="rest-rating">★ 4.6 <span class="reviews">(540+ 則評價)</span></div>
+                    <div class="rest-desc">特色：吉祥寺高評價蔬食餐廳，大豆蛋白漢堡、起司蔬食披薩、手作旦糕。</div>
+                    <div class="rest-hours">🕒 營業時間：11:30 - 17:00</div>
+                    <a href="https://maps.google.com/?q=DevaDeva+Cafe+Kichijoji" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Suju Masayuki 壽壽 (吉祥寺)</div>
+                    <div class="rest-rating">★ 4.4 <span class="reviews">(420+ 則評價)</span></div>
+                    <div class="rest-desc">特色：日式經典味噌煮豆腐定食、季節野菜烤物、羽釜煮米飯。</div>
+                    <div class="rest-hours">🕒 營業時間：11:00 - 21:00</div>
+                    <a href="https://maps.google.com/?q=Suju+Kichijoji" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">7-Eleven 吉祥寺本町2丁目店</div>
+                    <div class="rest-rating">★ 4.0 <span class="reviews">(210+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：醬油海苔飯糰、玉子燒、黑豆漿。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=7-Eleven+Kichijoji+Honcho" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🌙 晚餐 (吉祥寺 / 澀谷)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Veggie Shokudo (吉祥寺蔬食)</div>
+                    <div class="rest-rating">★ 4.5 <span class="reviews">(380+ 則評價)</span></div>
+                    <div class="rest-desc">特色：家常日式蔬食套餐、蔬食咖哩、有機天婦羅。氣氛溫馨。</div>
+                    <div class="rest-hours">🕒 營業時間：17:00 - 21:00</div>
+                    <a href="https://maps.google.com/?q=Veggie+Kichijoji" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Maharaja 吉祥寺店 (印式)</div>
+                    <div class="rest-rating">★ 4.3 <span class="reviews">(490+ 則評價)</span></div>
+                    <div class="rest-desc">特色：道地印度菠菜起司咖哩、烤起司餅 (Paneer Nan)、蔬菜咖哩。</div>
+                    <div class="rest-hours">🕒 營業時間：11:00 - 22:00</div>
+                    <a href="https://maps.google.com/?q=Maharaja+Kichijoji" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">FamilyMart 吉祥寺站前店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(280+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：全家蛋沙拉吐司、溏心蛋、起司棒。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=FamilyMart+Kichijoji+Station" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAY 4 -->
+        <section id="day-4" class="day-section">
+            <div class="day-header-card">
+                <h2>DAY 4 ｜ 富士山麓與溫泉鄉</h2>
+                <div class="itinerary">📍 景點：浪漫特快 ➔ 箱根湯本 ➔ 和平鳥居 ➔ 海賊船 ➔ 大湧谷 ➔ 箱根湯寮</div>
+                <div class="hotel-info">🏠 住宿：澀谷 Airbnb</div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">☀️ 早餐 (浪漫特快 / 超商備糧)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Romancecar Café (新宿站月台)</div>
+                    <div class="rest-rating">★ 4.2 <span class="reviews">(450+ 則評價)</span></div>
+                    <div class="rest-desc">特色：月台邊買火車早餐！蛋沙拉三明治、熱拿鐵、起司可頌，車上享用。</div>
+                    <div class="rest-hours">🕒 營業時間：06:30 - 21:00</div>
+                    <a href="https://maps.google.com/?q=Romancecar+Cafe+Shinjuku" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案一 (超商)</span>
+                    </div>
+                    <div class="rest-name">7-Eleven 新宿小田急 Ace 店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(320+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：鹽飯糰、蛋沙拉吐司、熱豆漿。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=7-Eleven+Shinjuku+Odakyu" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">Lawson 新宿站南口店</div>
+                    <div class="rest-rating">★ 4.0 <span class="reviews">(280+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：香醇蛋沙拉三明治、烤地瓜。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=Lawson+Shinjuku+South" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🕛 午餐 (箱根湯本 / 大湧谷)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">箱根湯本 湯葉丼 直吉</div>
+                    <div class="rest-rating">★ 4.4 <span class="reviews">(1,850+ 則評價)</span></div>
+                    <div class="rest-desc">特色：箱根第一名汲取豆腐皮砂鍋丼！濃郁高湯配軟嫩豆皮與雞蛋，蛋奶素極致美味。</div>
+                    <div class="rest-hours">🕒 營業時間：11:00 - 18:00 (週二公休，連假營業)</div>
+                    <a href="https://maps.google.com/?q=Yubadon+Naokichi+Hakone" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">大湧谷黑溫泉蛋 & 賣店</div>
+                    <div class="rest-rating">★ 4.2 <span class="reviews">(3,200+ 則評價)</span></div>
+                    <div class="rest-desc">特色：地熱煮熟黑溫泉蛋 (蛋素可)、黑香草霜淇淋、烤地瓜。</div>
+                    <div class="rest-hours">🕒 營業時間：09:00 - 16:00</div>
+                    <a href="https://maps.google.com/?q=Owakudani+Black+Egg" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">7-Eleven 箱根湯本站前店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(310+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：醬油飯糰、溫泉蛋、黑豆漿、起司餅乾。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=7-Eleven+Hakone+Yumoto" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🌙 晚餐 (箱根湯寮 / 新宿回程)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">箱根湯寮 圍爐裏茶寮 八里</div>
+                    <div class="rest-rating">★ 4.5 <span class="reviews">(720+ 則評價)</span></div>
+                    <div class="rest-desc">特色：泡湯後享用！圍爐裏烤豆腐串、烤香菇、野菜蕎麥麵（可選昆布醬汁）。</div>
+                    <div class="rest-hours">🕒 營業時間：11:30 - 20:00</div>
+                    <a href="https://maps.google.com/?q=Hakone+Yuryo" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Gyoza Center 強羅 (素餃子)</div>
+                    <div class="rest-rating">★ 4.2 <span class="reviews">(650+ 則評價)</span></div>
+                    <div class="rest-desc">特色：強羅排隊名店，特別提供「野菜燒餃子」(無肉/蛋奶可)。</div>
+                    <div class="rest-hours">🕒 營業時間：11:00 - 19:30</div>
+                    <a href="https://maps.google.com/?q=Gyoza+Center+Gora" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">Lawson 箱根湯本站前店</div>
+                    <div class="rest-rating">★ 4.2 <span class="reviews">(280+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：蛋沙拉三明治、牛奶布丁、熱綠茶。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=Lawson+Hakone+Yumoto" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAY 5 -->
+        <section id="day-5" class="day-section">
+            <div class="day-header-card">
+                <h2>DAY 5 ｜ 江戶風情與下町下町</h2>
+                <div class="itinerary">📍 景點：和服體驗 ➔ 淺草寺/神社 ➔ 上野公園/阿美橫町 ➔ 迪士尼飯店</div>
+                <div class="hotel-info">🏠 住宿：三井花園飯店 PRANA 東京灣</div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">☀️ 早餐 (淺草站 / 車站寄行李)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">FEBRUARY CAFE (淺草)</div>
+                    <div class="rest-rating">★ 4.5 <span class="reviews">(680+ 則評價)</span></div>
+                    <div class="rest-desc">特色：焦糖濃縮咖啡、厚切焦糖奶油吐司、蛋奶素烤派。</div>
+                    <div class="rest-hours">🕒 營業時間：08:30 - 17:30</div>
+                    <a href="https://maps.google.com/?q=February+Cafe+Asakusa" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Pelican Cafe (淺草/田原町)</div>
+                    <div class="rest-rating">★ 4.4 <span class="reviews">(890+ 則評價)</span></div>
+                    <div class="rest-desc">特色：昭和老字號 Pelican 麵包炭烤吐司、起司吐司、蛋沙拉。</div>
+                    <div class="rest-hours">🕒 營業時間：09:00 - 17:00</div>
+                    <a href="https://maps.google.com/?q=Pelican+Cafe+Asakusa" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">7-Eleven 淺草雷門前店</div>
+                    <div class="rest-rating">★ 4.2 <span class="reviews">(410+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：鹽飯糰、蛋沙拉三明治、無糖豆漿。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=7-Eleven+Asakusa+Kaminarimon" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🕛 午餐 (淺草雷門周邊)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">The Farmhouse Asakusa</div>
+                    <div class="rest-rating">★ 4.7 <span class="reviews">(620+ 則評價)</span></div>
+                    <div class="rest-desc">特色：淺草頂級美式蔬食、起司漢堡、精釀啤酒、蛋奶素可頌。</div>
+                    <div class="rest-hours">🕒 營業時間：11:00 - 21:00</div>
+                    <a href="https://maps.google.com/?q=The+Farmhouse+Asakusa" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">淺草 養生蔬食 (Asakusa Health)</div>
+                    <div class="rest-rating">★ 4.5 <span class="reviews">(340+ 則評價)</span></div>
+                    <div class="rest-desc">特色：日式蔬食拉麵、大豆蛋白叉燒丼、蛋奶素天婦羅。</div>
+                    <div class="rest-hours">🕒 營業時間：11:30 - 20:00</div>
+                    <a href="https://maps.google.com/?q=Asakusa+Vegetarian+Ramen" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">Lawson 淺草仲見世通店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(350+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：醬油飯糰、蒸玉米、鮮乳冰淇淋。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=Lawson+Asakusa+Nakamise" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🌙 晚餐 (上野 / 阿美橫町)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">T's Tantan (JR上野站內)</div>
+                    <div class="rest-rating">★ 4.6 <span class="reviews">(1,650+ 則評價)</span></div>
+                    <div class="rest-desc">特色：位於上野站內，極度方便！無肉白芝麻擔擔麵、蛋奶素炒飯、素餃子。</div>
+                    <div class="rest-hours">🕒 營業時間：10:00 - 22:00</div>
+                    <a href="https://maps.google.com/?q=Ts+Tantan+Ueno+Station" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">VegeHerbVeg上野 (印式)</div>
+                    <div class="rest-rating">★ 4.4 <span class="reviews">(530+ 則評價)</span></div>
+                    <div class="rest-desc">特色：上野經典全蔬食印式餐廳，起司烤餅、豆子咖哩、奶油咖哩。</div>
+                    <div class="rest-hours">🕒 營業時間：11:00 - 22:30</div>
+                    <a href="https://maps.google.com/?q=VegeHerbVeg+Ueno" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">7-Eleven 上野阿美橫町店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(390+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：蛋沙拉三明治、鹽飯糰、黑豆漿、起司條。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=7-Eleven+Ameyoko+Ueno" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAY 6 -->
+        <section id="day-6" class="day-section">
+            <div class="day-header-card">
+                <h2>DAY 6 ｜ 夢幻迪士尼與極客之都</h2>
+                <div class="itinerary">📍 景點：東京迪士尼樂園全天 ➔ 入住秋葉原飯店</div>
+                <div class="hotel-info">🏠 住宿：利夫馬克斯飯店 - 東京神田東店</div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">☀️ 早餐 (迪士尼飯店 / 入園前)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">PRANA 飯店自助早餐 (迪士尼)</div>
+                    <div class="rest-rating">★ 4.3 <span class="reviews">(1,120+ 則評價)</span></div>
+                    <div class="rest-desc">特色：飯店豐富自助餐，含各式鮮蔬沙拉、現煎雞蛋、可頌麵包、鮮奶與水果。</div>
+                    <div class="rest-hours">🕒 營業時間：06:30 - 09:30</div>
+                    <a href="https://maps.google.com/?q=Mitsui+Garden+Hotel+PRANA+Tokyo+Bay" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案一 (超商)</span>
+                    </div>
+                    <div class="rest-name">Lawson 舞濱站前店</div>
+                    <div class="rest-rating">★ 4.2 <span class="reviews">(450+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：蛋沙拉三明治、鹽飯糰、高蛋白豆乳。入園備糧必買。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=Lawson+Maihama+Station" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">7-Eleven 舞濱站口店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(380+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：海苔醬油飯糰、堅果包、黑豆漿。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=7-Eleven+Maihama" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🕛 午餐 (迪士尼樂園園區內)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">園區蔬食標章</span>
+                    </div>
+                    <div class="rest-name">廣場餐廳 Plaza Restaurant</div>
+                    <div class="rest-rating">★ 4.4 <span class="reviews">(園區熱門)</span></div>
+                    <div class="rest-desc">特色：迪士尼官方認證蔬食餐點！植物肉蔬菜咖哩飯、蔬食沙拉盆。</div>
+                    <div class="rest-hours">🕒 營業時間：園區營運時間</div>
+                    <a href="https://maps.google.com/?q=Plaza+Restaurant+Tokyo+Disneyland" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">紅心女王宴會廳</div>
+                    <div class="rest-rating">★ 4.3 <span class="reviews">(園區熱門)</span></div>
+                    <div class="rest-desc">特色：愛麗絲主題！烤起司鮮蔬盤、水果旦糕、蛋奶素起司派。</div>
+                    <div class="rest-hours">🕒 營業時間：園區營運時間</div>
+                    <a href="https://maps.google.com/?q=Queen+of+Hearts+Banquet+Hall+Tokyo+Disneyland" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (園區小吃)</span>
+                    </div>
+                    <div class="rest-name">迪士尼吉事果 (Churros) / 爆米花餐車</div>
+                    <div class="rest-rating">★ 4.5 <span class="reviews">(必吃小點)</span></div>
+                    <div class="rest-desc">特色：肉桂吉事果、焦糖爆米花、鹽味爆米花 (皆為蛋奶素/純素可食)。</div>
+                    <div class="rest-hours">🕒 營業時間：全天供應</div>
+                    <a href="https://maps.google.com/?q=Tokyo+Disneyland" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🌙 晚餐 (秋葉原飯店入住後)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Kyushushokudo 神田秋葉原</div>
+                    <div class="rest-rating">★ 4.4 <span class="reviews">(390+ 則評價)</span></div>
+                    <div class="rest-desc">特色：深夜蔬食烏龍麵、日式烤豆腐天婦羅、玉子燒。離神田東店步行 5 分鐘。</div>
+                    <div class="rest-hours">🕒 營業時間：17:00 - 23:00</div>
+                    <a href="https://maps.google.com/?q=Akihabara+Vegetarian+Udon" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">CoCo Ichibanya JR秋葉原昭和通店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(650+ 則評價)</span></div>
+                    <div class="rest-desc">特色：提供 Vegetarian Curry 蔬菜咖哩，可加水煮蛋與起司。</div>
+                    <div class="rest-hours">🕒 營業時間：11:00 - 23:00</div>
+                    <a href="https://maps.google.com/?q=CoCo+Ichibanya+Akihabara" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">7-Eleven 神田岩本町店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(280+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：蛋沙拉三明治、鹽飯糰、牛奶雪糕。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=7-Eleven+Kanda+Iwamotocho" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAY 7 -->
+        <section id="day-7" class="day-section">
+            <div class="day-header-card">
+                <h2>DAY 7 ｜ 聖地巡禮與返航</h2>
+                <div class="itinerary">📍 景點：秋葉原動漫電器巡禮 ➔ 成田機場 (19:15到/21:15起飛)</div>
+                <div class="hotel-info">✈️ 返航：成田國際機場</div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">☀️ 早餐 (秋葉原站周邊)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Komeda's Coffee コメダ珈琲 (秋葉原)</div>
+                    <div class="rest-rating">★ 4.3 <span class="reviews">(1,150+ 則評價)</span></div>
+                    <div class="rest-desc">特色：點飲料送吐司！蛋沙拉吐司、水煮蛋、拿鐵。經典名古屋晨間體驗。</div>
+                    <div class="rest-hours">🕒 營業時間：07:00 - 23:00</div>
+                    <a href="https://maps.google.com/?q=Komeda+Coffee+Akihabara" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Excelsior Caffe 秋葉原中央通店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(420+ 則評價)</span></div>
+                    <div class="rest-desc">特色：起司卡布奇諾、蛋沙拉帕里尼、燕麥奶拿鐵。</div>
+                    <div class="rest-hours">🕒 營業時間：07:00 - 22:00</div>
+                    <a href="https://maps.google.com/?q=Excelsior+Caffe+Akihabara" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">FamilyMart 秋葉原站前店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(310+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：全家蛋沙拉三明治、烤地瓜、黑豆乳。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=FamilyMart+Akihabara+Station" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🕛 午餐 (秋葉原電器街)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">純素/蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Komeda IS□ (銀座店 / 秋葉原順遊)</div>
+                    <div class="rest-rating">★ 4.6 <span class="reviews">(890+ 則評價)</span></div>
+                    <div class="rest-desc">特色：コメダ旗艦全蔬食概念店！植物肉漢堡、蛋奶素米鬆餅、植物奶咖啡。</div>
+                    <div class="rest-hours">🕒 營業時間：07:00 - 22:00</div>
+                    <a href="https://maps.google.com/?q=KOMEDA+is+Ginza" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Kyushushokudo 秋葉原</div>
+                    <div class="rest-rating">★ 4.3 <span class="reviews">(390+ 則評價)</span></div>
+                    <div class="rest-desc">特色：蔬菜烏龍麵、野菜天婦羅套餐、玉子燒。</div>
+                    <div class="rest-hours">🕒 營業時間：11:30 - 21:00</div>
+                    <a href="https://maps.google.com/?q=Akihabara+Vegetarian+Restaurant" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">7-Eleven 秋葉原中央通店</div>
+                    <div class="rest-rating">★ 4.1 <span class="reviews">(420+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：海苔鹽飯糰、蛋沙拉吐司、黑豆漿。</div>
+                    <div class="rest-hours">🕒 營業時間：24 Hours</div>
+                    <a href="https://maps.google.com/?q=7-Eleven+Akihabara+Chuo-dori" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+
+            <div class="meal-group">
+                <div class="meal-title">🌙 晚餐 (成田機場 Terminal 1 / 2)</div>
+                <div class="restaurant-card recommend">
+                    <div class="badge-container">
+                        <span class="badge badge-primary">首選推薦</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">T's Tantan (成田機場 T2 4F)</div>
+                    <div class="rest-rating">★ 4.6 <span class="reviews">(1,280+ 則評價)</span></div>
+                    <div class="rest-desc">特色：登機前必吃！無肉擔擔麵、醬油蔬食拉麵、素餃子。 perfect 句點。</div>
+                    <div class="rest-hours">🕒 營業時間：07:30 - 20:30</div>
+                    <a href="https://maps.google.com/?q=Ts+Tantan+Narita+Airport+Terminal+2" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card">
+                    <div class="badge-container">
+                        <span class="badge badge-sub">備案一</span>
+                        <span class="badge badge-veg">蛋奶素</span>
+                    </div>
+                    <div class="rest-name">Soup Stock Tokyo (成田機場店)</div>
+                    <div class="rest-rating">★ 4.2 <span class="reviews">(650+ 則評價)</span></div>
+                    <div class="rest-desc">特色：提供標註 Vegetarian 的濃郁蔬菜湯品、南瓜湯、玄米飯套餐。</div>
+                    <div class="rest-hours">🕒 營業時間：08:00 - 20:00</div>
+                    <a href="https://maps.google.com/?q=Soup+Stock+Tokyo+Narita+Airport" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="restaurant-card convenience">
+                    <div class="badge-container">
+                        <span class="badge badge-conv">備案二 (超商)</span>
+                    </div>
+                    <div class="rest-name">7-Eleven 成田機場 T2 店</div>
+                    <div class="rest-rating">★ 4.3 <span class="reviews">(890+ 則評價)</span></div>
+                    <div class="rest-desc">推薦品項：鹽飯糰、蛋沙拉三明治、牛奶布丁、伴手禮抹茶點心。</div>
+                    <div class="rest-hours">🕒 營業時間：07:00 - 21:00</div>
+                    <a href="https://maps.google.com/?q=7-Eleven+Narita+Airport+T2" target="_blank" class="nav-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Google 地圖導航
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Bottom Action Bar -->
+    <div class="bottom-bar">
+        <button class="bottom-action" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+            <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+            回到頂部
+        </button>
+        <button class="bottom-action" onclick="alert('提示：在食堂點餐時，可用日文向店家確認「肉・魚介類・出汁（だし）不使用」（不使用肉、海鮮與魚湯高湯）。');">
+            <svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>
+            避雷卡片
+        </button>
+    </div>
+
+    <script>
+        function switchDay(dayIndex) {
+            // Update buttons
+            const buttons = document.querySelectorAll('.day-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx === dayIndex) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Scroll button into view smoothly
+            buttons[dayIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+            // Update sections
+            const sections = document.querySelectorAll('.day-section');
+            sections.forEach((sec, idx) => {
+                if (idx === dayIndex) {
+                    sec.classList.add('active');
+                } else {
+                    sec.classList.remove('active');
+                }
+            });
+
+            // Scroll window to top of content
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
