@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tokyo Trip 🍁 東京秋日散策 8 日遊手帳</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts for Japanese Hand-drawn & Watercolor Journal Aesthetics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&family=Yomogi&family=Zen+Kurenaido&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'journal-bg': '#FAF5EB',
+            'journal-card': '#FFFDF9',
+            'maple-red': '#C84B31',
+            'maple-orange': '#E07A5F',
+            'warm-yellow': '#F4A261',
+            'autumn-leaf': '#D96B27',
+            'moss-green': '#6B8E23',
+            'ink-brown': '#3A2E2B',
+            'ink-light': '#7D6E6A',
+            'washi-green': 'rgba(107, 142, 35, 0.25)',
+            'washi-pink': 'rgba(224, 122, 95, 0.25)',
+            'washi-yellow': 'rgba(244, 162, 97, 0.3)'
+          },
+          fontFamily: {
+            hand: ['"Kiwi Maru"', '"Yomogi"', 'cursive', 'serif'],
+            brush: ['"Zen Kurenaido"', '"Kiwi Maru"', 'cursive'],
+            sans: ['"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Journal Paper Dot Background */
+    body {
+      background-color: #FAF5EB;
+      color: #3A2E2B;
+      background-image: radial-gradient(#E5DAC9 1.2px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    /* Washi Tape Effect */
+    .washi-tape-top {
+      position: relative;
+    }
+    .washi-tape-top::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 90px;
+      height: 22px;
+      background-color: rgba(224, 122, 95, 0.4);
+      border-left: 2px dashed rgba(255, 255, 255, 0.6);
+      border-right: 2px dashed rgba(255, 255, 255, 0.6);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      z-index: 20;
+    }
+
+    .washi-tape-corner {
+      position: relative;
+    }
+    .washi-tape-corner::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      right: 15px;
+      width: 70px;
+      height: 18px;
+      background-color: rgba(107, 142, 35, 0.35);
+      transform: rotate(12deg);
+      border-left: 2px dashed rgba(255, 255, 255, 0.6);
+      border-right: 2px dashed rgba(255, 255, 255, 0.6);
+      z-index: 20;
+    }
+
+    /* Watercolor Title Wash Background */
+    .watercolor-wash {
+      background: linear-gradient(110deg, rgba(244,162,97,0.35) 0%, rgba(224,122,95,0.45) 50%, rgba(200,75,49,0.3) 100%);
+      border-radius: 40% 60% 50% 50% / 60% 50% 60% 40%;
+    }
+
+    .watercolor-wash-green {
+      background: linear-gradient(110deg, rgba(107,142,35,0.3) 0%, rgba(168,198,103,0.4) 100%);
+      border-radius: 50% 50% 60% 40% / 40% 60% 50% 50%;
+    }
+
+    /* Stamp & Journal Paper Shadows */
+    .paper-shadow {
+      box-shadow: 4px 6px 16px rgba(88, 62, 49, 0.08), 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .dashed-border {
+      border: 2px dashed #E07A5F;
+    }
+
+    /* Custom scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF5EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E07A5F;
+      border-radius: 999px;
+    }
+
+    /* Visited spot completed style */
+    .visited-spot {
+      opacity: 0.6;
+      filter: grayscale(35%);
+    }
+    .visited-spot .spot-title {
+      text-decoration: line-through;
+      color: #7D6E6A;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20 font-sans antialiased">
+
+  <!-- Top Journal Banner Header -->
+  <header class="sticky top-0 z-50 bg-[#FAF5EB]/95 backdrop-blur-md border-b-2 border-[#E5DAC9] px-4 py-3 shadow-sm">
+    <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+      
+      <!-- App Brand Title -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchDay('overview')">
+        <div class="relative w-10 h-10 rounded-full bg-maple-orange/20 flex items-center justify-center text-xl border border-maple-orange/40">
+          🍁
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-xl md:text-2xl font-bold font-brush text-maple-red tracking-wide">Tokyo Trip ✈️ 2026</h1>
+            <span class="text-xs bg-amber-100 text-amber-800 font-hand px-2 py-0.5 rounded-full border border-amber-300">日系手帳風</span>
+          </div>
+          <p class="text-xs text-ink-light font-hand">9/19 (六) - 9/26 (六) 東京秋日散策行程手冊</p>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative w-full md:w-72">
+        <input type="text" id="searchInput" oninput="handleSearch()" placeholder="搜尋景點、時間、和服、箱根、黑蛋..." 
+          class="w-full pl-9 pr-3 py-1.5 text-sm rounded-full bg-white/90 border-2 border-maple-orange/30 focus:border-maple-orange focus:outline-none text-ink-brown placeholder-ink-light font-hand">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-maple-orange text-xs"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-4xl mx-auto px-4 mt-5">
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none" id="dayTabsNav">
+      <!-- Tabs will be rendered dynamically by JavaScript -->
+    </div>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-4 mt-4" id="mainContent">
+    <!-- Dynamic Content injected via JS -->
+  </main>
+
+  <script>
+    const tripData = {
+      days: [
+        {
+          id: 'day0',
+          dayNum: 'Day 0',
+          date: '9/19 (六)',
+          title: '出發・東京',
+          subtitle: '＼ 期待與美好的旅程 ／',
+          accent: '#C84B31',
+          meals: { breakfast: '—', lunch: '—', dinner: '桃園機場（台中組）', snack: '羽田機場宵夜' },
+          hotel: { name: '羽田機場 Terminal 3 休息區', map: '羽田空港 第3ターミナル' },
+          luggage: '隨身攜帶，夜宿羽田 T3 🎒',
+          highlights: ['台中包車出發', '桃機 F5 洗澡 / F4 吃飯', '深夜降落羽田夜宿'],
+          timeline: [
+            {
+              time: '12:30 / 13:00',
+              num: '01',
+              title: '台中集合出發',
+              location: '台中市',
+              tag: '包車集合',
+              desc: '12:30 婷家集合 ➔ 13:00 柚子家出發，搭乘預約包車前往桃園國際機場！',
+              badge: '一起出發去旅行！',
+              mapQuery: '台中市'
+            },
+            {
+              time: '18:15',
+              num: '02',
+              title: '桃園機場集合',
+              location: '桃園國際機場 第二航廈',
+              tag: '機場報到',
+              desc: '18:15 集合，18:25 前必須報到完畢！【台中組】可至 T2 F5 洗澡、T2 F4 吃飯補給。航班 20:25 起飛。',
+              badge: '18:25 前必到！',
+              mapQuery: '桃園國際機場 第二航廈'
+            },
+            {
+              time: '20:25 - 00:45',
+              num: '03',
+              title: '桃園 ➔ 羽田 (航班)',
+              location: '羽田國際機場 T3',
+              tag: '搭機前往',
+              desc: '20:25 起飛，預計 00:45 降落東京羽田國際機場。辦理入境手續與提領行李。',
+              badge: '向東京出發 ♡',
+              mapQuery: '羽田空港'
+            },
+            {
+              time: '01:00+',
+              num: '04',
+              title: '宵夜 ｜ 休息 (羽田機場 T3)',
+              location: '羽田機場 Terminal 3',
+              tag: '夜宿機場',
+              desc: '吃宵夜、洗澡放鬆，直接睡在羽田機場 (T3 休息區)，補充能量準備開啟明早第一天行程！',
+              badge: '補充能量 好好休息♡',
+              mapQuery: '羽田空港 第3ターミナル'
+            }
+          ]
+        },
+        {
+          id: 'day1',
+          dayNum: 'Day 1',
+          date: '9/20 (日)',
+          title: '東京・第一天',
+          subtitle: '＼ 一起去看喜歡的風景 ／',
+          accent: '#E07A5F',
+          meals: { breakfast: '羽田機場早餐 (07:00-08:00)', lunch: '未定 (預計春日部)', dinner: '成城石井超市買晚餐' },
+          hotel: { name: '澀谷 Airbnb', map: '澀谷站' },
+          luggage: '寄放於惠比壽車站 🎒',
+          highlights: ['羽田早餐', '惠比壽寄行李', '小新春日部之旅', '龜有阿兩巡禮', '歌舞伎町一番街'],
+          timeline: [
+            {
+              time: '07:00 - 08:00',
+              num: '01',
+              title: '吃早餐（羽田機場）',
+              location: '羽田機場 Terminal 3',
+              tag: '機場早餐',
+              desc: '在羽田機場享用美味早餐，開啟美好愉快的一天！',
+              badge: '美味的早餐 開啟美好的一天♡',
+              mapQuery: '羽田空港 第3ターミナル'
+            },
+            {
+              time: '08:00 - 08:15',
+              num: '02',
+              title: '前往惠比壽車站存放行李',
+              location: '惠比壽車站',
+              tag: '寄放行李',
+              desc: '7、8點從機場出發，搭乘電車前往惠比壽車站寄放大型行李，輕鬆展開行程。',
+              badge: '先放行李 輕鬆逛！',
+              mapQuery: '恵比寿駅'
+            },
+            {
+              time: '10:00',
+              num: '03',
+              title: '（支線 1）代代木教會',
+              location: '代代木教會',
+              tag: '景點支線',
+              desc: '10:00 抵達代代木教會（瑞動、嬸嬸），感受靜靜教堂的優雅氣氛。',
+              badge: '靜靜的教堂 很有氛圍♡',
+              mapQuery: '代々木教会'
+            },
+            {
+              time: '10:30',
+              num: '04',
+              title: '（支線 2）代代木公園、附近咖啡廳',
+              location: '代代木公園',
+              tag: '公園咖啡',
+              desc: '在公園裡漫步散心、喝咖啡、感受優閒秋日氣息～',
+              badge: '在公園裡散步、喝咖啡 好愜意～',
+              mapQuery: '代々木公園'
+            },
+            {
+              time: '12:00',
+              num: '05',
+              title: '代代木吃午餐',
+              location: '代代木站周邊',
+              tag: '午餐美食',
+              desc: '在代代木周邊品嚐在地美味午餐。',
+              badge: '享用美味午餐 🍴',
+              mapQuery: '代々木駅'
+            },
+            {
+              time: '約 13:00',
+              num: '06',
+              title: '前往春日部',
+              location: '春日部車站',
+              tag: '電車移動',
+              desc: '約 13:00 出發搭乘電車前往埼玉縣春日部。',
+              badge: '搭電車前往春日部～',
+              mapQuery: '春日部駅'
+            },
+            {
+              time: '14:10 - 17:00',
+              num: '07',
+              title: '小新之旅（春日部）',
+              location: '春日部市',
+              tag: '動漫巡禮',
+              desc: '走訪蠟筆小新聖地景點！打卡收集紀念！',
+              subSpots: [
+                { name: '情報發信館', desc: '拿小新集章打卡冊', query: '春日部 情報発信館' },
+                { name: '春日部市立鄉土資料館', desc: '參觀歷史文化與小新展區', query: '春日部市立郷土資料館' },
+                { name: '春日部市役所', desc: '小新戶籍謄本打卡點', query: '春日部市役所' },
+                { name: 'LaLa Garden 小新遊戲中心', desc: '3F 布里布里電影工作室', query: 'ララガーデン春日部' },
+                { name: '釣具店 & 教會', desc: '二嬸 & 勳 教會景點', query: '春日部駅' }
+              ],
+              badge: 'クレヨンしんちゃん 大喜歡！',
+              mapQuery: '春日部駅'
+            },
+            {
+              time: '傍晚',
+              num: '08',
+              title: '龜有（阿兩之旅）',
+              location: '龜有車站周邊',
+              tag: '烏龍派出所',
+              desc: '尋找兩津勘吉、中川、麗子人像與主題景點！',
+              subSpots: [
+                { name: 'JR 龜有車站', desc: '兩津、中川、麗子人像', query: '亀有駅' },
+                { name: '龜有觀光案內所', desc: '拿阿兩景點地圖', query: '亀有駅 観光案内所' },
+                { name: '葛飾伊勢屋 (08:30-19:30)', desc: '龜有銀座商店街・阿兩銅鑼燒♡', query: '葛飾伊勢屋 亀有本店' },
+                { name: '龜有香取神社', desc: '阿兩銅像、御朱印、繪馬', query: '亀有香取神社' },
+                { name: 'Ario 百貨 (10:00開)', desc: '3F 烏龍派出所主題遊戲場', query: 'アリオ亀有' }
+              ],
+              badge: '阿兩地圖收集全卡！👮',
+              mapQuery: '亀有駅'
+            },
+            {
+              time: '17:00 多',
+              num: '09',
+              title: '回惠比壽買晚餐',
+              location: '惠比壽站',
+              tag: '返回惠比壽',
+              desc: '搭電車返回惠比壽站準備取行李與購買晚餐。',
+              badge: '買點好吃的帶回去～',
+              mapQuery: '恵比寿駅'
+            },
+            {
+              time: '18:00',
+              num: '10',
+              title: '惠比壽車站 - 成城石井超市買晚餐',
+              location: '成城石井 惠比壽店',
+              tag: '超市採買',
+              desc: '在成城石井超市購買各式精緻熟食與便當作為晚餐。',
+              badge: '美味超市熟食大採購 🍱',
+              mapQuery: '成城石井 アトレ恵比寿店'
+            },
+            {
+              time: '19:00',
+              num: '11',
+              title: '拿行李 ｜ 回住宿 Airbnb Check-in 吃晚餐',
+              location: '澀谷 Airbnb',
+              tag: '民宿入住',
+              desc: '攜帶行李入住澀谷 Airbnb，享用豐富晚餐，好好休息準備晚間活動！',
+              badge: '好好休息 明天繼續玩！♡',
+              mapQuery: '澀谷站'
+            },
+            {
+              time: '20:30 左右',
+              num: '12',
+              title: '歌舞伎町一番街',
+              location: '新宿歌舞伎町',
+              tag: '夜晚散策',
+              desc: '打卡哥吉拉頭像、亂逛遊戲中心、唐吉軻德補貨，宵夜可吃八方雲集或周邊美食！',
+              badge: '夜晚的新宿好熱鬧！✨',
+              mapQuery: '歌舞伎町一番街'
+            }
+          ]
+        },
+        {
+          id: 'day2',
+          dayNum: 'Day 2',
+          date: '9/21 (一)',
+          title: '東京逛街・必去行程',
+          subtitle: '＼ 神宮 ➔ 原宿・澀谷・逛街購物・看夜景 ／',
+          accent: '#D96B27',
+          meals: { breakfast: '未定', lunch: '未定', dinner: '未定 (預計在澀谷)' },
+          hotel: { name: '澀谷 Airbnb', map: '澀谷站' },
+          luggage: '放於 Airbnb 隨身輕裝 🎒',
+          highlights: ['明治神宮', '表參道原宿竹下通', '澀谷商圈', 'SHIBUYA SKY 21:00 入場'],
+          timeline: [
+            {
+              time: '09:00',
+              num: '01',
+              title: '明治神宮',
+              location: '明治神宮（從北參道進入）',
+              tag: '神社參拜',
+              desc: '從北參道進入，漫步感受森林中的寧靜與神聖氣氛。',
+              badge: '感受森林中的寧靜與神聖氣氛 🌳',
+              mapQuery: '明治神宮'
+            },
+            {
+              time: '上午',
+              num: '02',
+              title: '原宿 / 表參道逛街',
+              location: '原宿・竹下通',
+              tag: '流行美妝',
+              desc: '逛街、美妝、可愛雜貨一次滿足！',
+              subSpots: [
+                { name: '@cosme TOKYO (原宿)', desc: '彩妝護膚品旗艦店', query: '@cosme TOKYO' },
+                { name: '竹下通 (大創 DAISO)', desc: '流行服飾與生活雜貨', query: '竹下通り' },
+                { name: 'Harry Potter Shop & Kiddy Land', desc: '主題周邊與玩具', query: 'Kiddy Land 原宿' },
+                { name: '貓街 (Cat Street)', desc: '潮流選品與特色咖啡廳', query: 'キャットストリート' }
+              ],
+              badge: '逛街、美妝、可愛雜貨一次滿足！♥',
+              mapQuery: '原宿 竹下通り'
+            },
+            {
+              time: '下午',
+              num: '03',
+              title: '澀谷大冒險',
+              location: '澀谷站周邊',
+              tag: '地標購物',
+              desc: '體驗世界最繁忙十字路口的超有氣氛街景！',
+              subSpots: [
+                { name: '澀谷十字路口', desc: '經典必拍世界級交會口', query: '渋谷スクランブル交差点' },
+                { name: '忠犬八公像', desc: '澀谷必拍地標合照', query: '忠犬ハチ公像' },
+                { name: 'PARCO、UNIQLO、GU', desc: '任天堂/寶可夢/流行服飾', query: '渋谷PARCO' },
+                { name: '澀谷 109', desc: '時尚流行地標', query: 'SHIBUYA109' },
+                { name: '釣具店', desc: '專業釣具選購', query: '渋谷 釣具' }
+              ],
+              badge: '世界最繁華的十字路口 超有氣氛！📷',
+              mapQuery: '渋谷駅'
+            },
+            {
+              time: '21:00',
+              num: '04',
+              title: '澀谷SKY (SHIBUYA SKY)',
+              location: 'Shibuya Scramble Square 頂樓',
+              tag: '高空夜景',
+              desc: '21:00 入場！360°俯瞰東京夜景，超級浪漫且療癒！',
+              badge: '360°俯瞰東京夜景 超浪漫！✨',
+              mapQuery: 'SHIBUYA SKY'
+            }
+          ]
+        },
+        {
+          id: 'day3',
+          dayNum: 'Day 3',
+          date: '9/22 (二)',
+          title: '龜有・吉祥寺',
+          subtitle: '＼ 動漫小鎮 × 公園散步 × 購物美食 ／',
+          accent: '#6B8E23',
+          meals: { breakfast: '超商 / 超市買', lunch: '吉祥寺中道通享用午餐', dinner: '吉祥寺老街 / 口琴橫丁' },
+          hotel: { name: '澀谷 Airbnb', map: '澀谷站' },
+          luggage: '放於 Airbnb 🎒',
+          highlights: ['三鷹之森吉卜力美術館', '井之頭公園散步', '吉祥寺商圈購物'],
+          timeline: [
+            {
+              time: '10:00 (預約場)',
+              num: '01',
+              title: '三鷹之森吉卜力美術館',
+              location: '三鷹之森吉卜力美術館',
+              tag: '宮崎駿動畫',
+              desc: '10:00 最早場次！走進宮崎駿的夢幻手稿與童話世界。（週二休館，連假很大機率開館）',
+              badge: '最早場次 10:00 夢幻城堡✨',
+              mapQuery: '三鷹の森ジブリ美術館'
+            },
+            {
+              time: '中午',
+              num: '02',
+              title: '井之頭恩賜公園',
+              location: '井之頭恩賜公園',
+              tag: '公園散步',
+              desc: '散步、賞景、放鬆身心，享受湖光山色的芬多精。',
+              badge: '散步・賞景・放鬆 🌿',
+              mapQuery: '井の頭恩賜公園'
+            },
+            {
+              time: '下午',
+              num: '03',
+              title: '吉祥寺逛街 + 午餐 & 晚餐',
+              location: '吉祥寺商圈',
+              tag: '購物美食',
+              desc: '穿梭中道通、貓街、SUNROAD 商店街、口琴橫丁、Kiddy Land 買買買與享用美味料理！',
+              subSpots: [
+                { name: '中道通', desc: '文青雜貨與特色手作小店', query: '吉祥寺 中通り' },
+                { name: 'SUNROAD 商店街', desc: '有遮雨棚的熱鬧購物街', query: '吉祥寺サンロード商店街' },
+                { name: '口琴橫丁 (Harmonica)', desc: '懷舊復古居酒屋小巷', query: 'ハーモニカ横丁' },
+                { name: 'Kiddy Land 吉祥寺店', desc: '周邊可愛玩具店', query: 'Kiddy Land 吉祥寺' }
+              ],
+              badge: '吉祥寺超好逛！🛍️',
+              mapQuery: '吉祥寺駅'
+            }
+          ]
+        },
+        {
+          id: 'day4',
+          dayNum: 'Day 4',
+          date: '9/23 (三)',
+          title: '箱根一日遊',
+          subtitle: '＼ 山・湖・溫泉・美食 與秋天的箱根相遇 ／',
+          accent: '#F4A261',
+          meals: { breakfast: '超商 / 超市買', lunch: '強羅午餐', dinner: '箱根湯本美食/老街點心' },
+          hotel: { name: '澀谷 Airbnb', map: '澀谷站' },
+          luggage: '輕裝一日遊 🎒',
+          highlights: ['浪漫特快車', '和平鳥居⛩️', '蘆之湖海賊船⚓️', '大湧谷黑蛋', '強羅雕刻之森', '箱根湯寮泡湯♨️'],
+          timeline: [
+            {
+              time: '06:00',
+              num: '01',
+              title: '起床準備',
+              location: '澀谷 Airbnb',
+              tag: '起床出發',
+              desc: '06:00 起床！準備出發，今天也要開心玩～♥',
+              badge: '準備出發！今天也要開心玩～♥',
+              mapQuery: '新宿駅'
+            },
+            {
+              time: '06:50 / 07:00',
+              num: '02',
+              title: 'Airbnb 門口等車 ➔ 新宿搭浪漫特快 / 包車出发',
+              location: '新宿站 小田急浪漫特快',
+              tag: '出發交通',
+              desc: '06:50 門口等車，07:00 準時上車出發前往箱根！盡量坐最早班次浪漫特快，一路欣賞秋日風景～🍁',
+              badge: '準時出發 前往箱根！',
+              mapQuery: '新宿駅 小田急'
+            },
+            {
+              time: '08:30',
+              num: '03',
+              title: '箱根神社 - 和平鳥居 ⛩️',
+              location: '箱根神社',
+              tag: '水上鳥居',
+              desc: '順時針玩箱根！參拜箱根神社，佇立於蘆之湖中的巨大紅色「和平鳥居」，感受寧靜與神聖。',
+              badge: '感受寧靜與神聖 ⛩️',
+              mapQuery: '箱根神社 平和の鳥居'
+            },
+            {
+              time: '10:10 班次',
+              num: '04',
+              title: '坐海賊船 ⚓️ - 蘆之湖',
+              location: '元箱根港 ➔ 桃源臺港',
+              tag: '景觀海賊船',
+              desc: '搭乘 10:10 班次特色海賊觀光船橫跨蘆之湖，眺望湖光山色。',
+              badge: '搭 10:10 班次海賊船！⚓️',
+              mapQuery: '元箱根港'
+            },
+            {
+              time: '11:15',
+              num: '05',
+              title: '箱根空中纜車 ➔ 大湧谷',
+              location: '大湧谷',
+              tag: '地熱奇觀',
+              desc: '搭乘纜車前往大湧谷，品嚐必吃的延長壽命「黑溫泉蛋」與「黑冰淇淋」！',
+              badge: '必吃黑溫泉蛋 & 黑冰淇淋！🍦',
+              mapQuery: '大涌谷'
+            },
+            {
+              time: '12:30',
+              num: '06',
+              title: '強羅 - 午餐 & 雕刻之森美術館 / 小隊分流',
+              location: '強羅站 / 雕刻之森',
+              tag: '午餐分隊',
+              desc: '吃飽飯後可參觀雕刻之森美術館，隨後分成兩個小隊行動！',
+              subSpots: [
+                { name: '小隊 1 🚃', desc: '去搭箱根登山鐵道，沿途風景超美的！', query: '箱根登山鉄道 強羅駅' },
+                { name: '小隊 2 🚐', desc: '繼續坐車 (司機載)，輕鬆搭車前往下一站！', query: '強羅駅' }
+              ],
+              badge: '吃飽飯後 分成兩個小隊行動！',
+              mapQuery: '強羅駅'
+            },
+            {
+              time: '15:00',
+              num: '07',
+              title: '箱根湯寮 - 泡湯 ♨️',
+              location: '箱根湯寮',
+              tag: '日式泡湯',
+              desc: '【小隊 2 泡湯】司機載這等，泡湯後再載小隊 2 去箱根湯本溫泉街。放鬆身心享受溫泉時光～',
+              badge: '放鬆身心 享受溫泉時光～♨️',
+              mapQuery: '箱根湯寮'
+            },
+            {
+              time: '16:30',
+              num: '08',
+              title: '箱根湯本溫泉街',
+              location: '箱根湯本商店街',
+              tag: '小隊會合',
+              desc: '小隊 1、小隊 2 集合點！美食嚐鮮：溫泉饅頭、黑色團子必吃！',
+              badge: '溫泉饅頭 黑色團子必吃！🍡',
+              mapQuery: '箱根湯本駅'
+            },
+            {
+              time: '18:00',
+              num: '09',
+              title: '回程（返抵澀谷 / 惠比壽）',
+              location: '澀谷 Airbnb',
+              tag: '搭車回程',
+              desc: '結束美好的箱根一日遊，期待下一次的旅行♥',
+              badge: '結束美好的一天 期待下一次旅行♥',
+              mapQuery: '渋谷駅'
+            }
+          ]
+        },
+        {
+          id: 'day5',
+          dayNum: 'Day 5',
+          date: '9/24 (四)',
+          title: '東京・淺草・上野',
+          subtitle: '＼ 在東京的秋天，把旅行過成一首溫柔的詩 ／',
+          accent: '#C84B31',
+          meals: { breakfast: '超商 / 超市買', lunch: '看餓不餓 (淺草在地美食)', dinner: '阿美橫町晚餐 / 藥妝' },
+          hotel: { name: '三井花園飯店 PRANA 東京灣', map: '三井ガーデンホテルプラナ東京ベイ' },
+          luggage: '搭山手線到東京車站寄放行李 (車站 / ecbo cloak) 🎒',
+          highlights: ['舞濱/東京站寄行李', '10:30 和服體驗', '淺草寺參拜', '狐狸/招財貓神社', '上野公園', '阿美橫町'],
+          timeline: [
+            {
+              time: '07:00',
+              num: '01',
+              title: '前往舞濱 / 東京車站寄放行李',
+              location: '東京車站 / 舞濱車站',
+              tag: '寄放行李',
+              desc: '07:00 出發！搭山手線到東京車站寄放行李（利用車站幣櫃或 ecbo cloak 預約），輕鬆出遊！',
+              badge: '先寄放行李 輕鬆玩！🎒',
+              mapQuery: '東京駅'
+            },
+            {
+              time: '08:15',
+              num: '02',
+              title: '前往淺草',
+              location: '淺草站',
+              tag: '電車移動',
+              desc: '08:15 出發搭乘電車前往淺草。',
+              badge: '搭車前往淺草～',
+              mapQuery: '浅草駅'
+            },
+            {
+              time: '10:30',
+              num: '03',
+              title: '江戶和裝工房雅 - 淺草站前店',
+              location: '江戶和裝工房雅 淺草站前店',
+              tag: '和服體驗',
+              desc: '10:30 穿和服！換上美麗精緻的和服與髮型，走進江戶風情～',
+              badge: '換上和服 走進江戶風情～👘',
+              mapQuery: '江戸和装工房雅 浅草店'
+            },
+            {
+              time: '11:00',
+              num: '04',
+              title: '淺草寺古典巡禮',
+              location: '淺草寺',
+              tag: '古蹟參拜',
+              desc: '參觀打卡順序：雷門 ➔ 仲見世商店街 ➔ 寶藏門 ➔ 五重塔 ➔ 淺草主殿 ➔ 淺草神社！',
+              badge: '經典必訪 淺草寺！⛩️',
+              mapQuery: '浅草寺'
+            },
+            {
+              time: '12:30',
+              num: '05',
+              title: '被官稻荷神社 & 今戶神社',
+              location: '淺草周邊神社',
+              tag: '特色神社',
+              desc: '走訪兩間風格獨特的神社：',
+              subSpots: [
+                { name: '被官稻荷神社 ⛩️', desc: '神秘莊嚴的狐狸神社', query: '被官稲荷神社' },
+                { name: '今戶神社 🐱', desc: '求好運、也求好緣的招財貓戀愛神社！', query: '今戸神社' }
+              ],
+              badge: '求好運 也求好緣！🐱',
+              mapQuery: '今戸神社'
+            },
+            {
+              time: '13:30',
+              num: '06',
+              title: '午餐',
+              location: '淺草/上野周邊',
+              tag: '美味午餐',
+              desc: '享用美味午餐（看餓不餓挑選在地美味餐廳）。',
+              badge: '享用美味午餐 🍜',
+              mapQuery: '浅草 グルメ'
+            },
+            {
+              time: '15:00',
+              num: '07',
+              title: '上野公園散步',
+              location: '上野恩賜公園',
+              tag: '公園湖景',
+              desc: '欣賞不忍池的湖光山色，參拜金碧輝煌的上野東照宮，秋意濃濃。',
+              badge: '湖光山色 秋意濃 🍂',
+              mapQuery: '上野恩賜公園'
+            },
+            {
+              time: '16:30',
+              num: '08',
+              title: 'Bikkuyunifomuuenoten （看空調服）',
+              location: 'ビックユニフォーム 上野店',
+              tag: '特色購物',
+              desc: '參觀日本實用涼感風扇裝與空調服設備。',
+              badge: '日本風扇空調服參觀',
+              mapQuery: 'ビックユニフォーム上野店'
+            },
+            {
+              time: '17:30',
+              num: '09',
+              title: '阿美橫町',
+              location: '阿美橫町',
+              tag: '美食藥妝',
+              desc: '吃熱鬧晚餐、藥妝大採購！美食、購物超好逛！',
+              badge: '美食・購物 超好逛！🛒',
+              mapQuery: 'アメ横商店街'
+            },
+            {
+              time: '20:00',
+              num: '10',
+              title: '前往三井花園飯店 PRANA 東京灣 Check-in',
+              location: 'Mitsui Garden Hotel PRANA Tokyo Bay',
+              tag: '迪士尼飯店',
+              desc: '取行李前往浦安/舞濱，入住海景迪士尼飯店，今晚入住東京灣畔的美好♡',
+              badge: '今晚入住 東京灣畔的美好♡',
+              mapQuery: '三井ガーデンホテルプラナ東京ベイ'
+            }
+          ]
+        },
+        {
+          id: 'day6',
+          dayNum: 'Day 6',
+          date: '9/25 (五)',
+          title: '迪士尼樂園夢幻一日遊 🏰',
+          subtitle: '＼ 夢想與魔法的神奇王國 ／',
+          accent: '#E07A5F',
+          meals: { breakfast: '超商', lunch: '迪士尼園區內餐廳', dinner: '迪士尼園區美食' },
+          hotel: { name: '利夫馬克斯飯店 - 東京神田東店 (Hotel Livemax)', map: 'ホテルリブマックス東京神田EAST' },
+          luggage: '退房後行李寄放，晚上至神田 Check-in 🎒',
+          highlights: ['東京迪士尼樂園🏰', '歡樂遊行與煙火', '入住神田/秋葉原飯店'],
+          timeline: [
+            {
+              time: '08:00 - 21:00',
+              num: '01',
+              title: '東京迪士尼樂園 (Tokyo Disneyland)',
+              location: '東京迪士尼樂園',
+              tag: '主題樂園',
+              desc: '暢玩美女與野獸、太空山、巨雷山，欣賞日間歡樂遊行與夢幻夜間煙火！玩玩玩～🏰',
+              badge: '夢想成真 玩玩玩！🎠',
+              mapQuery: '東京ディズニーランド'
+            },
+            {
+              time: '21:30+',
+              num: '02',
+              title: '前往秋葉原/神田飯店 Check-in',
+              location: 'Hotel Livemax Tokyo Kanda East',
+              tag: '飯店入住',
+              desc: '搭電車前往神田/秋葉原，入住 ホテルリブマックス東京神田EAST 休息。',
+              badge: '充實又幸福的夜晚 ♡',
+              mapQuery: 'ホテルリブマックス東京神田EAST'
+            }
+          ]
+        },
+        {
+          id: 'day7',
+          dayNum: 'Day 7',
+          date: '9/26 (六)',
+          title: '秋葉原漫遊・回家囉 🏠',
+          subtitle: '＼ 電器動漫天堂 × 滿載而歸 ／',
+          accent: '#D96B27',
+          meals: { breakfast: '超商', lunch: '秋葉原美食 / 豬排 / 拉麵', dinner: '成田機場美食' },
+          hotel: { name: '溫暖的家 🏠', map: '桃園國際機場' },
+          luggage: '寄放於飯店或車站，隨後直奔機場 🎒',
+          highlights: ['秋葉原動漫電器街', '成田機場伴手禮', '21:15 班機起飛返台'],
+          timeline: [
+            {
+              time: '10:00 - 16:00',
+              num: '01',
+              title: '秋葉原 (Akihabara) 開逛！',
+              location: '秋葉原電器街',
+              tag: '購物漫遊',
+              desc: '開逛！廣館 Radio Kaikan、Animate、Yodobashi Camera、扭蛋會館、駿河屋，動漫週邊大補貨！🎮',
+              badge: '動漫電器天堂！🎮',
+              mapQuery: '秋葉原電気街'
+            },
+            {
+              time: '16:30',
+              num: '02',
+              title: '前往成田國際機場',
+              location: '成田國際機場',
+              tag: '機場交通',
+              desc: '領取行李，搭乘 Skyliner 或 N\'EX 出發前往成田國際機場。',
+              badge: '前往機場 準備返家',
+              mapQuery: '成田国際空港'
+            },
+            {
+              time: '19:15 前',
+              num: '03',
+              title: '成田機場報到 (19:15 必到！)',
+              location: '成田國際機場 出境大廳',
+              tag: '班機起飛',
+              desc: '19:15 前必須到達櫃檯辦理 Check-in 託運行李！採買免稅伴手禮。21:15 班機起飛返台！✈️',
+              badge: '21:15 起飛 ✈️ 回家囉！',
+              mapQuery: '成田国際空港'
+            }
+          ]
+        }
+      ]
+    };
+
+    let currentDayId = 'overview';
+    let visitedSpots = JSON.parse(localStorage.getItem('tokyo_visited_spots_v2') || '{}');
+
+    // Helper to build Google Maps Search Link
+    function getMapLink(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    // Toggle spot visited state
+    function toggleSpotVisited(spotKey) {
+      visitedSpots[spotKey] = !visitedSpots[spotKey];
+      localStorage.setItem('tokyo_visited_spots_v2', JSON.stringify(visitedSpots));
+      renderMainContent();
+    }
+
+    function renderTabs() {
+      const navContainer = document.getElementById('dayTabsNav');
+      let html = `
+        <button onclick="switchDay('overview')" class="flex-shrink-0 px-4 py-2 rounded-full font-hand font-bold text-sm transition-all shadow-sm ${
+          currentDayId === 'overview' 
+            ? 'bg-maple-red text-white scale-105 shadow-md' 
+            : 'bg-white/90 text-ink-brown border border-[#E5DAC9] hover:bg-amber-100/60'
+        }">
+          📌 總覽 Overview
+        </button>
+      `;
+
+      tripData.days.forEach(day => {
+        const isActive = currentDayId === day.id;
+        html += `
+          <button onclick="switchDay('${day.id}')" class="flex-shrink-0 px-3.5 py-1.5 rounded-full font-hand font-bold text-sm transition-all flex items-center gap-1 shadow-sm ${
+            isActive 
+              ? 'bg-maple-orange text-white scale-105 shadow-md' 
+              : 'bg-white/90 text-ink-brown border border-[#E5DAC9] hover:bg-amber-100/60'
+          }">
+            <span>${day.dayNum}</span>
+            <span class="text-xs opacity-90">(${day.date.split(' ')[0]})</span>
+          </button>
+        `;
+      });
+
+      navContainer.innerHTML = html;
+    }
+
+    function renderOverview() {
+      return `
+        <div class="space-y-6">
+          <!-- Main Hero Journal Cover -->
+          <div class="relative bg-journal-card rounded-2xl p-6 border-2 border-maple-orange/30 paper-shadow washi-tape-top overflow-hidden text-center">
+            <div class="inline-block watercolor-wash px-6 py-2 mb-3">
+              <h2 class="text-2xl md:text-3xl font-extrabold font-brush text-maple-red tracking-wider">Tokyo Trip 🍁 東京秋日散策 8 日遊</h2>
+            </div>
+            <p class="text-sm font-bold font-hand text-ink-light">📅 2026 / 09 / 19 (六) ～ 09 / 26 (六)</p>
+            
+            <div class="mt-4 flex flex-wrap justify-center gap-2 text-xs font-hand">
+              <span class="px-3 py-1 bg-amber-50 border border-amber-300 rounded-full font-bold text-autumn-leaf shadow-sm">🖍️ 春日部小新</span>
+              <span class="px-3 py-1 bg-amber-50 border border-amber-300 rounded-full font-bold text-autumn-leaf shadow-sm">👮 龜有阿兩</span>
+              <span class="px-3 py-1 bg-amber-50 border border-amber-300 rounded-full font-bold text-autumn-leaf shadow-sm">⛩️ 箱根溫泉</span>
+              <span class="px-3 py-1 bg-amber-50 border border-amber-300 rounded-full font-bold text-autumn-leaf shadow-sm">👘 淺草和服</span>
+              <span class="px-3 py-1 bg-amber-50 border border-amber-300 rounded-full font-bold text-autumn-leaf shadow-sm">🏰 迪士尼樂園</span>
+            </div>
+          </div>
+
+          <!-- Day Cards Grid Overview -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${tripData.days.map(d => `
+              <div onclick="switchDay('${d.id}')" class="bg-journal-card p-5 rounded-2xl border-2 border-[#E5DAC9] paper-shadow hover:border-maple-orange cursor-pointer transition-all hover:-translate-y-1 group relative overflow-hidden">
+                <div class="flex justify-between items-start mb-2">
+                  <span class="text-xs font-bold font-hand px-3 py-1 rounded-full text-white bg-maple-orange shadow-sm">${d.dayNum}｜${d.date}</span>
+                  <span class="text-xs font-bold font-hand text-maple-red group-hover:translate-x-1 transition-transform">看詳細行程 ➔</span>
+                </div>
+                <h3 class="text-lg font-bold text-ink-brown font-brush mb-1">${d.title}</h3>
+                <p class="text-xs text-ink-light font-hand line-clamp-2 mb-3">${d.highlights.join('・')}</p>
+                
+                <div class="pt-2.5 border-t border-dashed border-[#E5DAC9] flex flex-col gap-1 text-xs text-ink-brown/80 font-hand">
+                  <div>🏠 <b>住宿：</b>${d.hotel.name}</div>
+                  <div>🧳 <b>行李：</b>${d.luggage}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDayDetail(day) {
+      return `
+        <div class="space-y-6">
+          <!-- Day Header Journal Card -->
+          <div class="relative bg-journal-card rounded-2xl p-6 border-2 border-maple-orange/40 paper-shadow washi-tape-corner">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 border-b border-dashed border-[#E5DAC9] pb-4">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-3 py-1 bg-maple-red text-white text-xs font-bold rounded-full font-hand tracking-wider shadow-sm">${day.dayNum}</span>
+                  <span class="text-sm font-bold text-maple-orange font-hand">${day.date}</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-ink-brown font-brush mt-1">${day.title}</h2>
+                <p class="text-xs text-ink-light font-hand italic mt-1">${day.subtitle}</p>
+              </div>
+
+              <!-- Quick Hotel Map Button -->
+              <a href="${getMapLink(day.hotel.map)}" target="_blank" 
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-amber-50 border border-amber-300 hover:bg-amber-100 rounded-xl text-xs font-bold text-amber-900 transition-colors self-start md:self-auto shadow-sm font-hand">
+                <i class="fa-solid fa-hotel text-amber-600"></i>
+                <span>住宿地圖：${day.hotel.name}</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-amber-600"></i>
+              </a>
+            </div>
+
+            <!-- Day Info Summary Card -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#FAF5EB] p-3.5 rounded-xl border border-[#E5DAC9] text-xs font-hand">
+              <div>
+                <span class="font-bold text-maple-red">🍴 三餐規劃：</span>
+                <ul class="mt-1 space-y-0.5 text-ink-light">
+                  <li><b>早：</b>${day.meals.breakfast}</li>
+                  <li><b>午：</b>${day.meals.lunch}</li>
+                  <li><b>晚：</b>${day.meals.dinner}</li>
+                  ${day.meals.snack ? `<li><b>宵夜：</b>${day.meals.snack}</li>` : ''}
+                </ul>
+              </div>
+              <div class="space-y-1.5">
+                <div>
+                  <span class="font-bold text-maple-red">🏠 住宿地點：</span>
+                  <p class="text-ink-light mt-0.5">${day.hotel.name}</p>
+                </div>
+                <div>
+                  <span class="font-bold text-maple-red">🧳 行李安排：</span>
+                  <p class="text-ink-light mt-0.5">${day.luggage}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline Visual Trail -->
+          <div class="relative pl-4 md:pl-8 space-y-6 before:absolute before:left-3 md:before:left-5 before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-maple-red before:via-maple-orange before:to-warm-yellow">
+            ${day.timeline.map((item, idx) => {
+              const spotKey = `${day.id}_spot_${idx}`;
+              const isChecked = !!visitedSpots[spotKey];
+
+              return `
+                <div class="relative pl-6 md:pl-8 group ${isChecked ? 'visited-spot' : ''}">
+                  <!-- Timeline Node Badge -->
+                  <div class="absolute -left-3 md:-left-5 top-1.5 w-7 h-7 md:w-9 md:h-9 rounded-full bg-maple-orange text-white font-black text-xs md:text-sm flex items-center justify-center border-2 border-white shadow-md z-10 font-hand">
+                    ${item.num || (idx + 1 < 10 ? '0' + (idx + 1) : idx + 1)}
+                  </div>
+
+                  <!-- Timeline Content Card -->
+                  <div class="bg-journal-card p-4 md:p-5 rounded-2xl border-2 border-[#E5DAC9] paper-shadow hover:border-maple-orange transition-all">
+                    <!-- Top Line Tags -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <div class="flex items-center gap-2">
+                        <input type="checkbox" id="${spotKey}" ${isChecked ? 'checked' : ''} 
+                          onchange="toggleSpotVisited('${spotKey}')" 
+                          class="w-4 h-4 text-maple-red rounded border-gray-300 focus:ring-maple-orange cursor-pointer">
+                        <span class="text-xs font-extrabold text-maple-red bg-red-50 border border-maple-red/30 px-2.5 py-0.5 rounded-full font-hand">
+                          ⏱️ ${item.time}
+                        </span>
+                        <span class="text-xs font-bold text-ink-light bg-amber-50 px-2 py-0.5 rounded-md font-hand border border-amber-200">
+                          ${item.tag}
+                        </span>
+                      </div>
+
+                      ${item.badge ? `
+                        <span class="text-xs font-bold font-hand text-autumn-leaf bg-amber-100/60 px-2.5 py-0.5 rounded-md border border-amber-300 rotate-1 shadow-sm">
+                          ${item.badge}
+                        </span>
+                      ` : ''}
+                    </div>
+
+                    <!-- Spot Title & Google Maps Button -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-1 mb-2">
+                      <h3 class="spot-title text-base md:text-lg font-extrabold text-ink-brown font-brush flex items-center gap-1.5">
+                        <span>${item.title}</span>
+                      </h3>
+
+                      <a href="${getMapLink(item.mapQuery || item.location || item.title)}" target="_blank" 
+                        class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-300 rounded-lg transition-colors shrink-0 shadow-sm font-hand">
+                        <i class="fa-solid fa-map-location-dot text-emerald-600"></i>
+                        <span>地圖導航</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                      </a>
+                    </div>
+
+                    <!-- Spot Description -->
+                    <p class="text-xs md:text-sm text-ink-light leading-relaxed font-sans">${item.desc}</p>
+
+                    <!-- Sub Spots Grid if available -->
+                    ${item.subSpots && item.subSpots.length > 0 ? `
+                      <div class="mt-3 pt-3 border-t border-dashed border-[#E5DAC9] grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${item.subSpots.map(sub => `
+                          <div class="bg-[#FAF5EB] p-2.5 rounded-xl border border-[#E5DAC9] flex items-center justify-between gap-2">
+                            <div class="text-xs overflow-hidden font-hand">
+                              <p class="font-bold text-ink-brown truncate">🐾 ${sub.name}</p>
+                              <p class="text-[11px] text-ink-light truncate">${sub.desc}</p>
+                            </div>
+                            <a href="${getMapLink(sub.query || sub.name)}" target="_blank" 
+                              class="px-2 py-1 bg-white hover:bg-amber-100 border border-maple-orange/40 rounded-md text-[11px] font-bold text-maple-red shrink-0 transition-colors font-hand">
+                              📍 地圖
+                            </a>
+                          </div>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return renderMainContent();
+
+      let matchedItems = [];
+
+      tripData.days.forEach(day => {
+        day.timeline.forEach(item => {
+          const matchTitle = item.title.toLowerCase().includes(q);
+          const matchDesc = item.desc.toLowerCase().includes(q);
+          const matchTag = item.tag.toLowerCase().includes(q);
+          const matchLoc = item.location.toLowerCase().includes(q);
+          const matchTime = item.time.toLowerCase().includes(q);
+          const subMatch = item.subSpots && item.subSpots.some(s => s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q));
+
+          if (matchTitle || matchDesc || matchTag || matchLoc || matchTime || subMatch) {
+            matchedItems.push({ day, item });
+          }
+        });
+      });
+
+      if (matchedItems.length === 0) {
+        return `
+          <div class="text-center py-12 bg-journal-card rounded-2xl border-2 border-[#E5DAC9] p-6 font-hand">
+            <span class="text-4xl">🔍</span>
+            <p class="text-base font-bold text-ink-brown mt-2">找不到關鍵字「${query}」相關景點</p>
+            <p class="text-xs text-ink-light mt-1">嘗試搜尋：和服、溫泉、迪士尼、黑蛋、08:00、春日部、吉祥寺...</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-amber-50 p-3 rounded-xl border border-amber-300 text-xs font-bold text-amber-900 flex justify-between items-center font-hand">
+            <span>🔍 搜尋「${query}」找到 ${matchedItems.length} 個相關景點：</span>
+            <button onclick="document.getElementById('searchInput').value=''; handleSearch();" class="text-maple-red hover:underline">清除搜尋</button>
+          </div>
+
+          <div class="space-y-3">
+            ${matchedItems.map(({ day, item }) => `
+              <div class="bg-journal-card p-4 rounded-xl border border-[#E5DAC9] paper-shadow flex flex-col sm:flex-row justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 bg-maple-orange text-white text-[11px] font-bold rounded font-hand">${day.dayNum} (${day.date})</span>
+                    <span class="text-xs text-ink-light font-bold font-hand">${item.time}</span>
+                  </div>
+                  <h4 class="font-bold text-ink-brown font-brush text-base">${item.title}</h4>
+                  <p class="text-xs text-ink-light mt-1 font-sans">${item.desc}</p>
+                </div>
+                <div class="shrink-0 flex items-center">
+                  <a href="${getMapLink(item.mapQuery || item.title)}" target="_blank" 
+                    class="px-3 py-1.5 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-300 rounded-lg text-xs font-bold flex items-center gap-1 font-hand">
+                    <i class="fa-solid fa-map-location-dot text-emerald-600"></i> 地圖
+                  </a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function switchDay(dayId) {
+      currentDayId = dayId;
+      document.getElementById('searchInput').value = '';
+      renderTabs();
+      renderMainContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSearch() {
+      const q = document.getElementById('searchInput').value;
+      const main = document.getElementById('mainContent');
+      if (q.trim()) {
+        main.innerHTML = renderSearch(q);
+      } else {
+        renderMainContent();
+      }
+    }
+
+    function renderMainContent() {
+      const main = document.getElementById('mainContent');
+      if (currentDayId === 'overview') {
+        main.innerHTML = renderOverview();
+      } else {
+        const day = tripData.days.find(d => d.id === currentDayId);
+        if (day) {
+          main.innerHTML = renderDayDetail(day);
+        }
+      }
+    }
+
+    window.onload = function() {
+      renderTabs();
+      renderMainContent();
+    };
+  </script>
+</body>
+</html>
