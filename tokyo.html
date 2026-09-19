@@ -95,18 +95,9 @@
       border-radius: 40% 60% 50% 50% / 60% 50% 60% 40%;
     }
 
-    .watercolor-wash-green {
-      background: linear-gradient(110deg, rgba(107,142,35,0.3) 0%, rgba(168,198,103,0.4) 100%);
-      border-radius: 50% 50% 60% 40% / 40% 60% 50% 50%;
-    }
-
     /* Stamp & Journal Paper Shadows */
     .paper-shadow {
       box-shadow: 4px 6px 16px rgba(88, 62, 49, 0.08), 0 1px 3px rgba(0,0,0,0.04);
-    }
-
-    .dashed-border {
-      border: 2px dashed #E07A5F;
     }
 
     /* Custom scrollbar styling */
@@ -233,13 +224,13 @@
           id: 'day1',
           dayNum: 'Day 1',
           date: '9/20 (日)',
-          title: '東京・第一天',
+          title: '東京・春日部與歌舞伎町巡禮',
           subtitle: '＼ 一起去看喜歡的風景 ／',
           accent: '#E07A5F',
-          meals: { breakfast: '羽田機場早餐 (07:00-08:00)', lunch: '未定 (預計春日部)', dinner: '成城石井超市買晚餐' },
+          meals: { breakfast: '羽田機場早餐 (07:00-08:00)', lunch: '代代木午餐 / 春日部周邊', dinner: '成城石井超市買晚餐 / 歌舞伎町宵夜' },
           hotel: { name: '澀谷 Airbnb', map: '澀谷站' },
           luggage: '寄放於惠比壽車站 🎒',
-          highlights: ['羽田早餐', '惠比壽寄行李', '小新春日部之旅', '龜有阿兩巡禮', '歌舞伎町一番街'],
+          highlights: ['羽田早餐', '惠比壽寄行李', '代代木教會/公園支線', '春日部小新巡禮', '成城石井買晚餐', '歌舞伎町一番街'],
           timeline: [
             {
               time: '07:00 - 08:00',
@@ -257,7 +248,7 @@
               title: '前往惠比壽車站存放行李',
               location: '惠比壽車站',
               tag: '寄放行李',
-              desc: '7、8點從機場出發，搭乘電車前往惠比壽車站寄放大型行李，輕鬆展開行程。',
+              desc: '從機場出發搭乘電車前往惠比壽車站寄放大型行李，輕鬆展開行程。',
               badge: '先放行李 輕鬆逛！',
               mapQuery: '恵比寿駅'
             },
@@ -266,30 +257,30 @@
               num: '03',
               title: '（支線 1）代代木教會',
               location: '代代木教會',
-              tag: '景點支線',
-              desc: '10:00 抵達代代木教會（瑞動、嬸嬸），感受靜靜教堂的優雅氣氛。',
+              tag: '支線景點',
+              desc: '瑞動、嬸嬸行程，感受靜靜的教堂與獨特氛圍。',
               badge: '靜靜的教堂 很有氛圍♡',
               mapQuery: '代々木教会'
             },
             {
-              time: '10:30',
+              time: '上午',
               num: '04',
               title: '（支線 2）代代木公園、附近咖啡廳',
               location: '代代木公園',
               tag: '公園咖啡',
-              desc: '在公園裡漫步散心、喝咖啡、感受優閒秋日氣息～',
-              badge: '在公園裡散步、喝咖啡 好愜意～',
+              desc: '在綠意盎然的代代木公園裡散步、喝杯香濃咖啡，悠閒愜意～',
+              badge: '公園散步・喝咖啡好愜意～☕',
               mapQuery: '代々木公園'
             },
             {
-              time: '12:00',
+              time: '中午',
               num: '05',
               title: '代代木吃午餐',
               location: '代代木站周邊',
-              tag: '午餐美食',
-              desc: '在代代木周邊品嚐在地美味午餐。',
-              badge: '享用美味午餐 🍴',
-              mapQuery: '代々木駅'
+              tag: '美味午餐',
+              desc: '在代代木周邊品嚐美味午餐，補充電力！',
+              badge: '享用美味午餐 🍱',
+              mapQuery: '代々木駅 グルメ'
             },
             {
               time: '約 13:00',
@@ -297,8 +288,8 @@
               title: '前往春日部',
               location: '春日部車站',
               tag: '電車移動',
-              desc: '約 13:00 出發搭乘電車前往埼玉縣春日部。',
-              badge: '搭電車前往春日部～',
+              desc: '搭乘電車前往埼玉縣春日部，準備開啟小新之旅！',
+              badge: '搭電車前往春日部～🚃',
               mapQuery: '春日部駅'
             },
             {
@@ -307,47 +298,29 @@
               title: '小新之旅（春日部）',
               location: '春日部市',
               tag: '動漫巡禮',
-              desc: '走訪蠟筆小新聖地景點！打卡收集紀念！',
+              desc: '走訪蠟筆小新聖地景點，打卡收集紀念！',
               subSpots: [
                 { name: '情報發信館', desc: '拿小新集章打卡冊', query: '春日部 情報発信館' },
                 { name: '春日部市立鄉土資料館', desc: '參觀歷史文化與小新展區', query: '春日部市立郷土資料館' },
                 { name: '春日部市役所', desc: '小新戶籍謄本打卡點', query: '春日部市役所' },
-                { name: 'LaLa Garden 小新遊戲中心', desc: '3F 布里布里電影工作室', query: 'ララガーデン春日部' },
-                { name: '釣具店 & 教會', desc: '二嬸 & 勳 教會景點', query: '春日部駅' }
+                { name: 'LaLa Garden 小新遊戲中心', desc: '3F 布里布里電影工作室', query: 'ララガーデン春日部' }
               ],
               badge: 'クレヨンしんちゃん 大喜歡！',
               mapQuery: '春日部駅'
             },
             {
-              time: '傍晚',
-              num: '08',
-              title: '龜有（阿兩之旅）',
-              location: '龜有車站周邊',
-              tag: '烏龍派出所',
-              desc: '尋找兩津勘吉、中川、麗子人像與主題景點！',
-              subSpots: [
-                { name: 'JR 龜有車站', desc: '兩津、中川、麗子人像', query: '亀有駅' },
-                { name: '龜有觀光案內所', desc: '拿阿兩景點地圖', query: '亀有駅 観光案内所' },
-                { name: '葛飾伊勢屋 (08:30-19:30)', desc: '龜有銀座商店街・阿兩銅鑼燒♡', query: '葛飾伊勢屋 亀有本店' },
-                { name: '龜有香取神社', desc: '阿兩銅像、御朱印、繪馬', query: '亀有香取神社' },
-                { name: 'Ario 百貨 (10:00開)', desc: '3F 烏龍派出所主題遊戲場', query: 'アリオ亀有' }
-              ],
-              badge: '阿兩地圖收集全卡！👮',
-              mapQuery: '亀有駅'
-            },
-            {
               time: '17:00 多',
-              num: '09',
+              num: '08',
               title: '回惠比壽買晚餐',
               location: '惠比壽站',
               tag: '返回惠比壽',
-              desc: '搭電車返回惠比壽站準備取行李與購買晚餐。',
+              desc: '搭電車返回惠比壽站，準備取行李與購買晚餐。',
               badge: '買點好吃的帶回去～',
               mapQuery: '恵比寿駅'
             },
             {
-              time: '18:00',
-              num: '10',
+              time: '傍晚',
+              num: '09',
               title: '惠比壽車站 - 成城石井超市買晚餐',
               location: '成城石井 惠比壽店',
               tag: '超市採買',
@@ -356,23 +329,23 @@
               mapQuery: '成城石井 アトレ恵比寿店'
             },
             {
-              time: '19:00',
-              num: '11',
-              title: '拿行李 ｜ 回住宿 Airbnb Check-in 吃晚餐',
+              time: '晚間',
+              num: '10',
+              title: '回住宿吃晚餐 (澀谷 Airbnb Check-in)',
               location: '澀谷 Airbnb',
               tag: '民宿入住',
-              desc: '攜帶行李入住澀谷 Airbnb，享用豐富晚餐，好好休息準備晚間活動！',
+              desc: '攜帶行李入住澀谷 Airbnb，享用豐富晚餐，好好休息！',
               badge: '好好休息 明天繼續玩！♡',
               mapQuery: '澀谷站'
             },
             {
-              time: '20:30 左右',
-              num: '12',
+              time: '20:30 左右出發',
+              num: '11',
               title: '歌舞伎町一番街',
-              location: '新宿歌舞伎町',
-              tag: '夜晚散策',
-              desc: '打卡哥吉拉頭像、亂逛遊戲中心、唐吉軻德補貨，宵夜可吃八方雲集或周邊美食！',
-              badge: '夜晚的新宿好熱鬧！✨',
+              location: '歌舞伎町一番街',
+              tag: '夜晚不夜城',
+              desc: '出發前往新宿歌舞伎町！打卡哥吉拉巨頭、歡樂亂逛、體驗遊戲中心、唐吉訶德採買，還有八方雲集等熱鬧夜生活～',
+              badge: '夜晚的新宿好熱鬧！🦖✨',
               mapQuery: '歌舞伎町一番街'
             }
           ]
@@ -451,46 +424,93 @@
           title: '龜有・吉祥寺',
           subtitle: '＼ 動漫小鎮 × 公園散步 × 購物美食 ／',
           accent: '#6B8E23',
-          meals: { breakfast: '超商 / 超市買', lunch: '吉祥寺中道通享用午餐', dinner: '吉祥寺老街 / 口琴橫丁' },
+          meals: { breakfast: '超商 / 超市買', lunch: '吉祥寺享用美味午餐', dinner: '吉祥寺街區 / 口琴橫丁' },
           hotel: { name: '澀谷 Airbnb', map: '澀谷站' },
           luggage: '放於 Airbnb 🎒',
-          highlights: ['三鷹之森吉卜力美術館', '井之頭公園散步', '吉祥寺商圈購物'],
+          highlights: ['08:00 出發龜有', '阿兩巡禮', '葛飾伊勢屋阿兩銅鑼燒', '龜有香取神社', 'Ario 烏龍派出所主題樂園', '11:30 前往吉祥寺午餐', '井之頭恩賜公園', '吉祥寺商圈購物'],
           timeline: [
             {
-              time: '10:00 (預約場)',
+              time: '08:00',
               num: '01',
-              title: '三鷹之森吉卜力美術館',
-              location: '三鷹之森吉卜力美術館',
-              tag: '宮崎駿動畫',
-              desc: '10:00 最早場次！走進宮崎駿的夢幻手稿與童話世界。（週二休館，連假很大機率開館）',
-              badge: '最早場次 10:00 夢幻城堡✨',
-              mapQuery: '三鷹の森ジブリ美術館'
+              title: '前往龜有',
+              location: 'JR 龜有站',
+              tag: '電車移動',
+              desc: '08:00 準時搭電車出發前往葛飾區龜有，展開烏龍派出所阿兩巡禮之旅！',
+              badge: '搭電車前往龜有～出發！🚃',
+              mapQuery: '龜有駅'
+            },
+            {
+              time: '上午',
+              num: '02',
+              title: '阿兩之旅（龜有）',
+              location: '龜有商店街 & 周邊景點',
+              tag: '烏龍派出所',
+              desc: '探訪《烏龍派出所》靈魂地標，收集阿兩與夥伴們的銅像！',
+              subSpots: [
+                { name: 'JR 龜有車站', desc: '兩津、中川、麗子銅像合照', query: 'JR 龜有駅' },
+                { name: '龜有觀光案內所', desc: '領取阿兩主題散策地圖', query: '亀有駅前観光案内所' },
+                { name: '葛飾伊勢屋 (08:30-19:30)', desc: '龜有銀座商店街・必買阿兩銅鑼燒！', query: '葛飾伊勢屋 亀有本店' },
+                { name: '龜有香取神社', desc: '參拜阿兩銅像、購買特色御朱印與繪馬', query: '亀有香取神社' },
+                { name: 'Ario 百貨 (10:00 開)', desc: '3F 烏龍派出所主題遊樂場', query: 'アリオ亀有' }
+              ],
+              badge: '阿兩銅鑼燒 & 主題樂園必訪！🍘',
+              mapQuery: '亀有駅'
+            },
+            {
+              time: '11:30',
+              num: '03',
+              title: '前往吉祥寺吃午餐',
+              location: '吉祥寺站',
+              tag: '電車移動',
+              desc: '11:30 從龜有搭車出發前往吉祥寺（車程約 30 分鐘），準備享用豐富午餐！',
+              badge: '從龜有出發 前往吉祥寺～',
+              mapQuery: '吉祥寺駅'
             },
             {
               time: '中午',
-              num: '02',
+              num: '04',
+              title: '午餐（吉祥寺）',
+              location: '吉祥寺中道通 / 周邊餐廳',
+              tag: '美味午餐',
+              desc: '在充滿文青風格的吉祥寺中道通享用美味拉麵或日式定食，補充電力！',
+              badge: '來碗好吃的吧！🍜',
+              mapQuery: '吉祥寺 グルメ'
+            },
+            {
+              time: '下午',
+              num: '05',
               title: '井之頭恩賜公園',
               location: '井之頭恩賜公園',
               tag: '公園散步',
-              desc: '散步、賞景、放鬆身心，享受湖光山色的芬多精。',
+              desc: '午後漫步於綠樹成蔭的井之頭公園，欣賞湖光山色、放鬆身心。',
               badge: '散步・賞景・放鬆 🌿',
               mapQuery: '井の頭恩賜公園'
             },
             {
-              time: '下午',
-              num: '03',
-              title: '吉祥寺逛街 + 午餐 & 晚餐',
+              time: '傍晚',
+              num: '06',
+              title: '吉祥寺逛街 + 晚餐',
               location: '吉祥寺商圈',
               tag: '購物美食',
-              desc: '穿梭中道通、貓街、SUNROAD 商店街、口琴橫丁、Kiddy Land 買買買與享用美味料理！',
+              desc: '開逛熱鬧商店街與巷弄選物店！',
               subSpots: [
-                { name: '中道通', desc: '文青雜貨與特色手作小店', query: '吉祥寺 中通り' },
-                { name: 'SUNROAD 商店街', desc: '有遮雨棚的熱鬧購物街', query: '吉祥寺サンロード商店街' },
-                { name: '口琴橫丁 (Harmonica)', desc: '懷舊復古居酒屋小巷', query: 'ハーモニカ横丁' },
-                { name: 'Kiddy Land 吉祥寺店', desc: '周邊可愛玩具店', query: 'Kiddy Land 吉祥寺' }
+                { name: '中道通', desc: '特色雜貨與手作小店', query: '吉祥寺 中通り' },
+                { name: 'SUNROAD 商店街', desc: '有遮雨棚的大型購物拱廊街', query: '吉祥寺サンロード商店街' },
+                { name: '口琴橫丁 (Harmonica)', desc: '復古懷舊小巷與美食居酒屋', query: 'ハーモニカ横丁' },
+                { name: 'Kiddy Land 吉祥寺店', desc: '動漫可愛周邊商品', query: 'Kiddy Land 吉祥寺' }
               ],
               badge: '吉祥寺超好逛！🛍️',
               mapQuery: '吉祥寺駅'
+            },
+            {
+              time: '晚上',
+              num: '07',
+              title: '回程（惠比壽 ）',
+              location: '澀谷 Airbnb',
+              tag: '搭車回程',
+              desc: '結束充實美好的一天，搭乘電車返回住宿地點休息。',
+              badge: '結束今天 充實的一天 😊',
+              mapQuery: '澀谷站'
             }
           ]
         },
@@ -519,7 +539,7 @@
             {
               time: '06:50 / 07:00',
               num: '02',
-              title: 'Airbnb 門口等車 ➔ 新宿搭浪漫特快 / 包車出发',
+              title: 'Airbnb 門口等車 ➔  包車出發',
               location: '新宿站 小田急浪漫特快',
               tag: '出發交通',
               desc: '06:50 門口等車，07:00 準時上車出發前往箱根！盡量坐最早班次浪漫特快，一路欣賞秋日風景～🍁',
@@ -857,7 +877,7 @@
             
             <div class="mt-4 flex flex-wrap justify-center gap-2 text-xs font-hand">
               <span class="px-3 py-1 bg-amber-50 border border-amber-300 rounded-full font-bold text-autumn-leaf shadow-sm">🖍️ 春日部小新</span>
-              <span class="px-3 py-1 bg-amber-50 border border-amber-300 rounded-full font-bold text-autumn-leaf shadow-sm">👮 龜有阿兩</span>
+              <span class="px-3 py-1 bg-amber-50 border border-amber-300 rounded-full font-bold text-autumn-leaf shadow-sm">🌳 三鷹吉卜力</span>
               <span class="px-3 py-1 bg-amber-50 border border-amber-300 rounded-full font-bold text-autumn-leaf shadow-sm">⛩️ 箱根溫泉</span>
               <span class="px-3 py-1 bg-amber-50 border border-amber-300 rounded-full font-bold text-autumn-leaf shadow-sm">👘 淺草和服</span>
               <span class="px-3 py-1 bg-amber-50 border border-amber-300 rounded-full font-bold text-autumn-leaf shadow-sm">🏰 迪士尼樂園</span>
